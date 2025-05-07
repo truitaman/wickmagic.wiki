@@ -277,8 +277,8 @@ This example shows Wick_Magic operating on the `USDT-DOGE` pair using 3-minute c
 
 > A great demonstration of Wick_Magic’s ability to handle aggressive moves and still maintain control, logic, and risk management.
 
-## 🔹 9. Requirements
+## 🛍️ Get the Strategy
 
-> Purchase the strategy from our [otc](https://checkout.gunbot.com/crazymop/wickmagic
+> 🛒 **[Purchase the strategy here (OTC)](https://checkout.gunbot.com/crazymop/wickmagic)**  
 > 🛠️ _To run this strategy, you need a valid Gunbot license._  
-> Grab Gunbot at [gunbot.com](https://gunbot.com) or [gunbot.com/es](https://gunbot.com/es)
+> 🔑 **Grab Gunbot at [gunbot.com](https://gunbot.com) or [gunbot.com/es](https://gunbot.com/es)**
