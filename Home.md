@@ -1,5 +1,5 @@
-# 📘 Wick_Magic – Sniper Trading Strategy
-**Precision Strategy for Gunbot**  
+# 📘 Wick_Magic – Sniper Trading Strategy  
+**Laser-focused entries. Dynamic exits. Logic, not luck.**
 _Trade like a sniper. No noise, just clean logic._
 
 ---
