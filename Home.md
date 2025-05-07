@@ -221,8 +221,8 @@ This chart shows Wick_Magic in action on the `USDT-BNB` pair using 3-minute cand
 ### 🎯 Example Breakdown
 
 - ✅ **Green arrow**: Buy triggered by HA flip + RSI recovery  
-- 🟠 **Orange arrow**: Sell triggered by trailing stop OR target ROE + red HA confirmation  
-- The second trade stack re-entered after a **partial sell**, as conditions aligned again  
+- 🟠 **Orange arrow**: Sell triggered by Elastic trailing & red HA confirmation  
+- The second trade stack re-entered after a pullback was detected, as conditions aligned again  
 - No DCA was used in this example — clean entries with tight logic
 
 > This demonstrates Wick_Magic’s ability to cut through sideways action and enter only on clear signals — no random noise, no overtrading.
@@ -238,7 +238,8 @@ This chart shows Wick_Magic in action on the `USDT-BNB` pair using 3-minute cand
 
 ---
 
-## 🔹 8. Requirements
+## 🔹 9. Requirements
 
+> Purchase the strategy from our [otc](https://checkout.gunbot.com/crazymop/wickmagic
 > 🛠️ _To run this strategy, you need a valid Gunbot license._  
 > Grab Gunbot at [gunbot.com](https://gunbot.com) or [gunbot.com/es](https://gunbot.com/es)
