@@ -21,11 +21,7 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 
 ## 🔹 2. Installation Guide
 
-1. Add the strategy file (`wick-magic.js`) to your Gunbot `customStrategies/` folder.
-2. In Gunbot GUI, assign the strategy to your trading pair.
-3. Load the configuration from `customStratEditor.json` (GUI compatible).
-4. Set your preferred settings via GUI.
-5. Run in paper or live mode.
+1. In progress
 
 > ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures.
 
@@ -153,7 +149,6 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ## 🔹 7. Tips & Best Practices
 
-- Use `ENABLE_LOGGING = true` while testing to understand logic.
 - Watch the chart: trailing, DCA zones, and partial sells are all visualized.
 - Set `CAPITAL` to reflect your real exposure limit to avoid over-scaling.
 - Ideal pairs: trending alts, low-to-medium volatility pairs.
