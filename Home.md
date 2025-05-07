@@ -238,6 +238,45 @@ This chart shows Wick_Magic in action on the `USDT-BNB` pair using 3-minute cand
 
 ---
 
+## 🔟 Real Advanced Trade Example – USDT-DOGE with Wick_Magic
+
+This example shows Wick_Magic operating on the `USDT-DOGE` pair using 3-minute candles and the following settings:
+
+
+> **Settings used:**
+> - `TRADING_LIMIT`: 50  
+> - `DCA_PERCENT_DROP`: 0.1  
+> - `PARTIAL_PROFIT_MULTIPLIER`: 0.6  
+> - `USE_HA_ENTRY`: true  
+> - `USE_BREAKOUT_ENTRY`: true  
+> - `FORCE_DCA_ALWAYS_ON`: true  
+> - `ALLOW_STACKING_BREAKOUTS`: true  
+> - `USE_ELASTIC_TRAILING`: true  
+> - `DCA_AGGRESSIVE_RANGE`: 3.5
+
+---
+
+### 📊 Scenario Overview
+
+![Wick Magic DOGE Example](https://github.com/user-attachments/assets/54976c1a-7cb7-4776-a3b3-46964ef878d4)
+
+- ✅ **Green arrows**: Entry triggered via Heikin Ashi flip + RSI + WRI confirmation  
+- 🟠 **Orange arrows**: Trailing exits or partial sells when price hits target with trend weakness  
+- 📈 The strategy correctly avoided bad entries during volatile spikes, waiting for calmer zones  
+- 📉 Partial sells were triggered when older entries had lower unit cost, ensuring **profit-based exit logic**  
+- 🔁 After partial sells, re-entries were evaluated based on trend and entry filters
+
+---
+
+### 🧠 What You Learn from This Example
+
+- Wick_Magic can operate in volatile pairs like DOGE with grace  
+- DCA spacing respects RSI, WRI, and price movement  
+- Partial sells only happen when there's a lower-priced buy to protect profitability  
+- Stacking logic works seamlessly after safe partial exits
+
+> A great demonstration of Wick_Magic’s ability to handle aggressive moves and still maintain control, logic, and risk management.
+
 ## 🔹 9. Requirements
 
 > Purchase the strategy from our [otc](https://checkout.gunbot.com/crazymop/wickmagic
