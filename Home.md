@@ -140,6 +140,49 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 
 ## 🔹 5. Visuals & Notifications
 
+The sidebar shows live stats and context so you can quickly evaluate the market state, your position, and what the strategy is doing.
+
+| Label | Description |
+|-------|-------------|
+| **Pair** | The current trading pair (e.g., USDT - WIF) |
+| **ROE** | Current return on equity (% gain/loss over break-even) |
+| **Unit cost** | Your average entry price (break-even) |
+| **Bag value** | Value of your current holdings (if any) |
+| **Uri Strat v2.8.4** | Strategy version running |
+| **HA Entry Active** | Indicates if Heikin Ashi entries are enabled |
+| **Breakout Entry Active** | Shows if breakout logic is allowed |
+| **WRI Threshold** | Sensitivity threshold for Wick Ratio Index (used in volatility logic) |
+| **TotalCapital** | Total capital set in strategy (used to calculate usage %) |
+| **Used Capital** | Sum of all active buy orders in USDT |
+| **Capital Used (%)** | Capital usage as a percentage of TotalCapital |
+| **Drop Since Last Buy** | Price drop percentage from the last buy |
+| **DCA Ready** | If true, DCA is allowed right now based on strategy logic |
+| **Heikin Color** | Current Heikin Ashi candle color (`green` = bullish) |
+| **USDT disponible** | Free quote balance available to spend |
+| **WIF en cartera** | Current asset holdings (in base currency) |
+| **Bullish WRI / Bearish WRI** | Wick Ratio Index readings for bullish or bearish setups |
+| **Actual Volume** | Current candle volume |
+| **Volumen Promedio** | Average volume over lookback period |
+| **WRI Rank** | Relative wick size over price range (used in entry filters) |
+| **Dca in Range%** | Count of buys that are within defined DCA zone (e.g., 1 of 3 max DCA) |
+| **DCA Drop (%)** | Real-time price drop from last buy |
+| **Aggressive DCA Range** | Additional DCA trigger range under aggressive mode |
+| **Buy Cooloff** | Status of buy cooldown (prevents repeated buys in the same candle) |
+| **Last Buy Price** | The price at which the last buy was executed |
+| **Days Trading** | Number of days since the first order in this trading session |
+| **Total Volume** | Total USDT value involved in trades for this session |
+| **Realized P&L** | Net profit from completed trades |
+| **Unrealized P&L** | Floating P&L on current bag (not yet sold) |
+| **Target Exit** | Calculated price to meet `GAIN` % above break-even |
+| **Trailing Active** | Shows if trailing stop is currently active |
+| **Trailing Stop** | Current trailing stop price (if any) |
+| **% Dynamic Trailing** | Trailing distance based on ATR (volatility) |
+| **Mode** | Strategy state: BUY or SELL |
+| **Elastic Trailing** | If enabled, trailing adapts to volatility |
+| **Trend Level** | Market strengthweak / moderate / strong |
+| **Partial SELL Active** | Shows if a partial sell is currently active or being monitored |
+
+
 Wick_Magic shows live visual feedback on your Gunbot chart:
 - 🔁 **Trailing Stop line**
 - 💸 **Partial Sell zones**
@@ -169,6 +212,7 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 - Best used on trending assets with clean volatility structure
 
 ---
+
 
 ## 🔹 8. Requirements
 
