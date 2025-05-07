@@ -21,11 +21,9 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 
 ## 🔹 2. Installation Guide
 
-1. Add the strategy file (`wick-magic.js`) to your Gunbot `customStrategies/` folder.
-2. In Gunbot GUI, assign the strategy to your trading pair.
-3. Load the configuration from `customStratEditor.json` (GUI compatible).
-4. Set your preferred settings via GUI.
-5. Run in paper or live mode.
+1. Set your preferred settings via GUI.
+2. Run in Simulator or live mode.
+3. In progress.
 
 > ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures.
 
@@ -161,8 +159,8 @@ The sidebar shows live stats and context so you can quickly evaluate the market 
 | **USDT disponible** | Free quote balance available to spend |
 | **WIF en cartera** | Current asset holdings (in base currency) |
 | **Bullish WRI / Bearish WRI** | Wick Ratio Index readings for bullish or bearish setups |
-| **Actual Volume** | Current candle volume |
-| **Volumen Promedio** | Average volume over lookback period |
+| **Current Volume** | Current candle volume |
+| **Average Volumen** | Average volume over lookback period |
 | **WRI Rank** | Relative wick size over price range (used in entry filters) |
 | **Dca in Range%** | Count of buys that are within defined DCA zone (e.g., 1 of 3 max DCA) |
 | **DCA Drop (%)** | Real-time price drop from last buy |
@@ -170,16 +168,16 @@ The sidebar shows live stats and context so you can quickly evaluate the market 
 | **Buy Cooloff** | Status of buy cooldown (prevents repeated buys in the same candle) |
 | **Last Buy Price** | The price at which the last buy was executed |
 | **Days Trading** | Number of days since the first order in this trading session |
-| **Total Volume** | Total USDT value involved in trades for this session |
+| **Total Volume** | Total USDT volume involved in trades for this session |
 | **Realized P&L** | Net profit from completed trades |
 | **Unrealized P&L** | Floating P&L on current bag (not yet sold) |
 | **Target Exit** | Calculated price to meet `GAIN` % above break-even |
 | **Trailing Active** | Shows if trailing stop is currently active |
 | **Trailing Stop** | Current trailing stop price (if any) |
-| **% Dynamic Trailing** | Trailing distance based on ATR (volatility) |
+| **% Dynamic Trailing** | Trailing distance |
 | **Mode** | Strategy state: BUY or SELL |
-| **Elastic Trailing** | If enabled, trailing adapts to volatility |
-| **Trend Level** | Market strengthweak / moderate / strong |
+| **Elastic Trailing** | If enabled, trailing adapts to volatility of the market |
+| **Trend Level** | Market strength weak / moderate / strong |
 | **Partial SELL Active** | Shows if a partial sell is currently active or being monitored |
 
 
@@ -212,7 +210,6 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 - Best used on trending assets with clean volatility structure
 
 ---
-
 
 ## 🔹 8. Requirements
 
