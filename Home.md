@@ -21,7 +21,11 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 
 ## 🔹 2. Installation Guide
 
-1. In progress
+1. Add the strategy file (`wick-magic.js`) to your Gunbot `customStrategies/` folder.
+2. In Gunbot GUI, assign the strategy to your trading pair.
+3. Load the configuration from `customStratEditor.json` (GUI compatible).
+4. Set your preferred settings via GUI.
+5. Run in paper or live mode.
 
 > ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures.
 
@@ -38,9 +42,13 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 - **Pullback entry** during dips in confirmed uptrends  
 
 ### 🔁 DCA Conditions
+
 - Only triggers if price drops more than `DCA_PERCENT_DROP` (default: 2%)
-- Confirms RSI oversold or trend continuation before buying
-- Prevents DCA spam and evaluates market structure before acting
+- Confirms RSI oversold, green Heikin Ashi candle, or bullish WRI before buying
+- **Partial-sell stacking is enabled**:  
+  After a partial sell, the strategy **re-opens entry conditions**, allowing DCA or breakout buys if the trend resumes
+- Prevents DCA spam by locking out double buys in the same candle
+- Enforces cooldown and distance logic to avoid overexposure
 
 ### 💰 Sell Conditions
 - **Direct sell** if ROE ≥ target and candle closes red  
@@ -51,8 +59,8 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 ### 🛡️ Risk Protections
 - No duplicate buys within same candle
 - Cooldown enforcement after buys
-- Trail is cancelled if market reverses below break-even
-- Smart DCA suppression after recent partial sells
+- Trailing is cancelled if market reverses below break-even
+- Visual chart annotations guide trader activity
 
 ---
 
@@ -141,6 +149,7 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 - **Enters** after HA turns green + RSI > 31 + volume confirms  
 - **DCA** only if price drops hard and RSI or WRI validate  
+- **Stacks** after partial sell if price action aligns (e.g., pullback + trend)
 - **Sells** at profit if a red HA candle closes post-ROE  
 - **Partial sells** trigger during drawdowns to reduce risk  
 - **Trailing** adapts to volatility and locks profits when trends slow
@@ -149,9 +158,10 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ## 🔹 7. Tips & Best Practices
 
-- Watch the chart: trailing, DCA zones, and partial sells are all visualized.
-- Set `CAPITAL` to reflect your real exposure limit to avoid over-scaling.
-- Ideal pairs: trending alts, low-to-medium volatility pairs.
+- Trailing, DCA freeze zones, and partial sells are fully visualized
+- After a partial sell, **the strategy re-evaluates the market for stacking re-entries**, allowing a controlled return into a trade at better prices
+- Set `CAPITAL` to reflect your real exposure limit to avoid over-scaling
+- Best used on trending assets with clean volatility structure
 
 ---
 
