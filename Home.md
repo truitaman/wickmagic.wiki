@@ -1,4 +1,4 @@
-# 📘 Wick_Magic – Trading Sniper  
+# 📘 Wick_Magic – Sniper Trading Strategy
 **Precision Strategy for Gunbot**  
 _Trade like a sniper. No noise, just clean logic._
 
