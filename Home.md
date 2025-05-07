@@ -54,7 +54,12 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 - **Direct sell** if ROE ≥ target and candle closes red  
 - **Trailing stop** activated above break-even, based on dynamic ATR logic  
 - **Heikin Ashi red candle** confirmation needed to exit on trail  
-- **Partial sells** triggered when price is below break-even but there's a profitable subset of orders
+- **Partial sells**:
+  - Trigger when price is **below unit cost**
+  - Only allowed if there is a **lower-priced buy in the order stack**
+  - Ensures the subset being sold has a **minimum profit margin**
+  - Helps reduce risk exposure without locking in a net loss
+
 
 ### 🛡️ Risk Protections
 - No duplicate buys within same candle
