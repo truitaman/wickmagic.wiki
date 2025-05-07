@@ -211,6 +211,33 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ---
 
+## 🔎 8. Real Trade Example – Sniper Execution
+
+This chart shows Wick_Magic in action on the `USDT-BNB` pair using 3-minute candles:
+
+![Wick Magic Example Trade](![image](https://github.com/user-attachments/assets/a34ba3b2-a042-4190-add9-dfdf67d475e4)
+)
+
+### 🎯 Example Breakdown
+
+- ✅ **Green arrow**: Buy triggered by HA flip + RSI recovery  
+- 🟠 **Orange arrow**: Sell triggered by trailing stop OR target ROE + red HA confirmation  
+- The second trade stack re-entered after a **partial sell**, as conditions aligned again  
+- No DCA was used in this example — clean entries with tight logic
+
+> This demonstrates Wick_Magic’s ability to cut through sideways action and enter only on clear signals — no random noise, no overtrading.
+
+---
+
+## 🧠 What You Learn From This Example
+
+- Only one trade per signal candle (no duplicate entries)
+- HA + RSI = precise sniper entries
+- Trailing adapts to momentum — exit is dynamic, not fixed
+- After a **partial sell**, strategy was ready to re-stack if signals reappeared
+
+---
+
 ## 🔹 8. Requirements
 
 > 🛠️ _To run this strategy, you need a valid Gunbot license._  
