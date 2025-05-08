@@ -306,8 +306,24 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 * After a strong move, the strategy protected profits without risking re-entry too early
 * Confidence-based exits avoid scalping or emotional trades — logic leads
 
-Let me know if you'd like me to merge this into your current `.md` or help structure a multi-page wiki!
+🛠️ Internal Notes – Upcoming v2 Enhancements
+These features are included in the unreleased version of Wick_Magic (v2.0). This section is for internal or early-access users tracking the development roadmap.
 
+🌫️ Ichimoku Cloud Re-Entry Logic – Prevents stacking in weak zones after partial sells.
+
+🧠 Stack-Safe Partial Selling – Requires older buys with lower prices to allow partial exits.
+
+📊 Wick Ratio Index Boost – Fine-tuned wick logic to filter out bad entries.
+
+🔁 Breakout Re-Stacking – Safer re-entries after trend-confirmed sell events.
+
+📉 Improved Elastic Trailing – Adjusts trailing width based on real-time volatility.
+
+✅ HA Exit Confirmation – Smoother exits using red Heikin Ashi close as signal.
+
+🚫 Duplicate Buy Lockout – New protections to avoid stacked entries per candle.
+
+🧭 Sidebar Metrics Expanded – Better DCA visuals, stacking feedback, and trail control readouts.
 
 ## 🛍️ Get the Strategy
 
