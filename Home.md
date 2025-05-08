@@ -238,7 +238,7 @@ This chart shows Wick_Magic in action on the `USDT-BNB` pair using 3-minute cand
 
 ---
 
-## 🔟 Real Advanced Trade Example – USDT-DOGE with Wick_Magic
+## 9. Real Advanced Trade Example – USDT-DOGE with Wick_Magic
 
 This example shows Wick_Magic operating on the `USDT-DOGE` pair using 3-minute candles and the following settings:
 
@@ -281,9 +281,9 @@ Perfect — here is the additional example you requested, formatted to match you
 
 ---
 
-## 🔟 Real Advanced Trade Example – USDT-BNB Trailing Sell
+## 10. Real Advanced Trade Example – USDT-BNB Trailing Sell
 
-A powerful display of Wick\_Magic precision with **elastic trailing** and smart ROE-based exits on the `USDT-BNB` pair.
+A powerful display of Wick\_Magic precision with **elastic trailing** and smart ROE-based exits on the `USDT-BNB` pair, no partial sell algo enabled.
 
 ![Wick Magic BNB Trailing Sell Example](https://github.com/user-attachments/assets/32dd1eb7-1f01-428c-a231-acf19569434f)
 
