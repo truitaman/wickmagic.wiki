@@ -285,7 +285,7 @@ Perfect — here is the additional example you requested, formatted to match you
 
 A powerful display of Wick\_Magic precision with **elastic trailing** and smart ROE-based exits on the `USDT-BNB` pair.
 
-![Wick Magic BNB Trailing Sell Example](![image](https://github.com/user-attachments/assets/89ec0494-7a2e-4b68-ae5e-343a2d81b6c0))
+![Wick Magic BNB Trailing Sell Example](https://github.com/user-attachments/assets/32dd1eb7-1f01-428c-a231-acf19569434f)
 
 ---
 
