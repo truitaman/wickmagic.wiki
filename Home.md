@@ -306,6 +306,8 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 * After a strong move, the strategy protected profits without risking re-entry too early
 * Confidence-based exits avoid scalping or emotional trades — logic leads
 
+---
+
 🛠️ Internal Notes – Upcoming v2 Enhancements
 These features are included in the unreleased version of Wick_Magic (v2.0). This section is for internal or early-access users tracking the development roadmap.
 
