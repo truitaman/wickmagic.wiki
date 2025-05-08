@@ -277,6 +277,38 @@ This example shows Wick_Magic operating on the `USDT-DOGE` pair using 3-minute c
 
 > A great demonstration of Wick_Magic’s ability to handle aggressive moves and still maintain control, logic, and risk management.
 
+Perfect — here is the additional example you requested, formatted to match your current GitHub wiki style in **Markdown**. You can paste it directly under your current "Real Trade Examples" section (after the DOGE case):
+
+---
+
+## 🔟 Real Advanced Trade Example – USDT-BNB Trailing Sell
+
+A powerful display of Wick\_Magic precision with **elastic trailing** and smart ROE-based exits on the `USDT-BNB` pair.
+
+![Wick Magic BNB Trailing Sell Example](![image](https://github.com/user-attachments/assets/89ec0494-7a2e-4b68-ae5e-343a2d81b6c0))
+
+---
+
+### 📊 Scenario Overview
+
+* ✅ **Green arrows**: Entry points triggered by Heikin Ashi color shift + RSI confirmation
+* 🟠 **Orange arrows**: Trailing exits after ROE thresholds were met and trend weakened
+* 🧠 Smart logic avoided overtrading — only one clean trade executed during high-confidence zone
+* 🔁 Elastic trailing adjusted dynamically via ATR, allowing more price room before locking profits
+* 🟥 Red HA close above ROE confirmed the ideal exit point
+
+---
+
+### 🧠 What You Learn From This Example
+
+* Elastic trailing helps secure gains without premature exits
+* HA + RSI + trend confluence enables sniper entries with low noise
+* After a strong move, the strategy protected profits without risking re-entry too early
+* Confidence-based exits avoid scalping or emotional trades — logic leads
+
+Let me know if you'd like me to merge this into your current `.md` or help structure a multi-page wiki!
+
+
 ## 🛍️ Get the Strategy
 
 > 🛒 **[Purchase the strategy here (OTC)](https://checkout.gunbot.com/crazymop/wickmagic)**  
