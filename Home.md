@@ -308,24 +308,36 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 
 ---
 
-🛠️ Internal Notes – Upcoming v2 Enhancements
-These features are included in the unreleased version of Wick_Magic (v2.0). This section is for internal or early-access users tracking the development roadmap.
+### 🛠️ Upcoming Enhancements – v2.8.7 Preview (Internal)
+These features are in the staging phase for the next release of Wick_Magic. They further refine sniper logic, capital protection, and intelligent trade management.
 
-🌫️ Ichimoku Cloud Re-Entry Logic – Prevents stacking in weak zones after partial sells.
+🚀 What’s New in v2.8.7
+🌫️ Cloud-Based Re-Entries
+After a partial sell or cooldown, Wick_Magic can now detect trend continuation zones and confidently re-enter, with precise timing and minimal overtrading.
 
-🧠 Stack-Safe Partial Selling – Requires older buys with lower prices to allow partial exits.
+🔁 Stack Re-Entry System
+The strategy now monitors trade stack momentum and re-engages only when the conditions justify it, preventing random rebuying after exit events.
 
-📊 Wick Ratio Index Boost – Fine-tuned wick logic to filter out bad entries.
+🧊 DCA Freeze Logic
+It prevents overexposure by delaying new entries after partial exits unless the price moves far enough. These “freeze zones” are fully visualized on the chart.
 
-🔁 Breakout Re-Stacking – Safer re-entries after trend-confirmed sell events.
+🧠 Dynamic Trail Locking
+Profit protection has been upgraded: when the market weakens, the strategy automatically tightens trailing logic, securing gains early and adapting to volatility.
 
-📉 Improved Elastic Trailing – Adjusts trailing width based on real-time volatility.
+📦 Smarter Partial Sells
+Positions are now evaluated as profit-based groups, reducing only the most risk-heavy stack slices without harming the core cost basis.
 
-✅ HA Exit Confirmation – Smoother exits using red Heikin Ashi close as signal.
+⚡ Refined High-Speed Entry Logic
+With improved trend validation, the fast-entry logic has been updated to trigger more accurately in high-momentum moves. Perfect for fast pairs.
 
-🚫 Duplicate Buy Lockout – New protections to avoid stacked entries per candle.
+📉 Risk-Adaptive Scaling
+Capital allocation in DCA scales based on overall market strength and exposure levels, spacing buys more intelligently under risk.
 
-🧭 Sidebar Metrics Expanded – Better DCA visuals, stacking feedback, and trail control readouts.
+📊 Cleaner Signal Filtering
+Entry logic now filters out fake or low-quality setups more reliably using historical context, avoiding common “early” signals.
+
+🧭 Deeper Market Awareness
+Over 40 context metrics are now tracked live in the sidebar — from capital usage and price drops to trend health, re-entry zones, and partial exit status.
 
 ## 🛍️ Get the Strategy
 
