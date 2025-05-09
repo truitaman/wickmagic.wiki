@@ -308,36 +308,62 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 
 ---
 
-### 🛠️ Upcoming Enhancements – v2.8.7 Preview (Internal)
-These features are in the staging phase for the next release of Wick_Magic. They further refine sniper logic, capital protection, and intelligent trade management.
+## 🔄 Wick\_Magic v2.8.7 – Internal Update Preview
 
-🚀 What’s New in v2.8.7
-🌫️ Cloud-Based Re-Entries
-After a partial sell or cooldown, Wick_Magic can now detect trend continuation zones and confidently re-enter, with precise timing and minimal overtrading.
+> ⚙️ *Precision Upgrades. Smarter Logic. Greater Control.*
 
-🔁 Stack Re-Entry System
-The strategy now monitors trade stack momentum and re-engages only when the conditions justify it, preventing random rebuying after exit events.
+Wick\_Magic v2.8.7 introduces advanced refinements to sniper entries, risk-managed exits, and adaptive capital scaling. This internal preview highlights the **most important enhancements** shaping the next-gen execution layer — designed for precision traders.
 
-🧊 DCA Freeze Logic
-It prevents overexposure by delaying new entries after partial exits unless the price moves far enough. These “freeze zones” are fully visualized on the chart.
+---
 
-🧠 Dynamic Trail Locking
-Profit protection has been upgraded: when the market weakens, the strategy automatically tightens trailing logic, securing gains early and adapting to volatility.
+### 🆕 What's Coming in 2.8.7
 
-📦 Smarter Partial Sells
-Positions are now evaluated as profit-based groups, reducing only the most risk-heavy stack slices without harming the core cost basis.
+#### 🌫️ Cloud Re-Entry Zones
 
-⚡ Refined High-Speed Entry Logic
-With improved trend validation, the fast-entry logic has been updated to trigger more accurately in high-momentum moves. Perfect for fast pairs.
+Re-entries are now smarter than ever. After a partial exit or cooldown, the strategy detects **high-confidence continuation zones** using dynamic market context — not just price patterns — and engages only if trend conditions are met.
 
-📉 Risk-Adaptive Scaling
-Capital allocation in DCA scales based on overall market strength and exposure levels, spacing buys more intelligently under risk.
+#### 🔁 Stack-Aware Rebuy Logic
 
-📊 Cleaner Signal Filtering
-Entry logic now filters out fake or low-quality setups more reliably using historical context, avoiding common “early” signals.
+The engine tracks trade stack activity and reopens positions only when **valid recovery conditions** are present. No more random rebuys after partial sells — entries are logic-justified and clean.
 
-🧭 Deeper Market Awareness
-Over 40 context metrics are now tracked live in the sidebar — from capital usage and price drops to trend health, re-entry zones, and partial exit status.
+#### 🧊 Visual DCA Freeze Zones
+
+New **freeze logic** protects against over-scaling by enforcing wait zones after partial exits. These zones are fully displayed on your chart, helping you understand **why and when DCA is paused**.
+
+#### 📈 Adaptive Trailing Lock
+
+Trailing profit logic now adjusts in real-time to market weakness. When signs of fading strength appear, the system **tightens its stops automatically** — protecting gains before reversals.
+
+#### 🧠 Profit-Based Partial Exit Engine
+
+Partial sells have been fully overhauled. The strategy now identifies **risk-heavy subsets of your stack** and reduces them based on group profitability — not fixed rules — keeping your break-even intact.
+
+#### ⚡ Faster Entry Recognition
+
+Entry filters have been enhanced for **faster trend confirmation** and better momentum timing. Great for scalping or fast-moving pairs where seconds matter.
+
+#### 💰 Risk-Aware Scaling
+
+DCA logic now adapts based on your **total capital exposure**, active trend health, and volatility — reducing over-buying in choppy zones and scaling more during clean drops.
+
+#### 🧠 Signal Clean-Up Engine
+
+Low-quality signals are now filtered out using historical context. You get **fewer, higher-quality trades** with improved noise rejection — especially in sideways markets.
+
+#### 🛠️ Self-Healing Trailing
+
+If a trailing stop is ever missed due to system conditions or market quirks, Wick\_Magic can now **repair its own trailing setup** and re-engage without human input.
+
+#### 🧭 Expanded Market Awareness
+
+Over **40 live metrics** are now visible in the sidebar, from capital usage and drop distance to re-entry readiness and trailing confidence — giving you full tactical visibility.
+
+---
+
+📌 *These updates are being tested internally and will roll out in the next official release.*
+
+Would you like a preview GIF or screenshot block added too?
+
 
 ## 🛍️ Get the Strategy
 
