@@ -9,11 +9,11 @@ _Trade like a sniper. No noise, just clean logic._
 **Wick_Magic** is a powerful, precision-driven trading strategy custom-built for Gunbot. It avoids noisy indicators and unreliable signals by focusing on real market structure and volatility logic.
 
 Wick_Magic combines:
-- 🎯 **Smart entries** based on candle color, RSI, ADX, and breakouts  
+- 🎯 **Smart entries** based on candle color, RSI, ADX, breakouts, volume, trend and more
 - 💰 **Partial exit logic** for safer recovery from drawdowns  
-- 🔁 **Dynamic DCA** with risk filters and smart capital usage  
-- 📉 **Volatility-based trailing stops** using ATR  
-- 📊 **Visual chart annotations and full logging**  
+- 🔁 **Dynamic DCA** with risk filters and smart capital usage
+- 📉 **Volatility-based trailing stops** using own algo  
+- 📊 **Visual chart annotations and maniac level logging for debug**  
 
 It’s ideal for traders who want fewer but higher-conviction trades, smoother DCA scaling, and safe, logic-driven exits.
 
@@ -25,7 +25,7 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 2. Run in Simulator or live mode.
 3. In progress.
 
-> ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures.
+> ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures (soon).
 
 ---
 
@@ -35,9 +35,9 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 - **Heikin Ashi flip (Red → Green)**  
 - **RSI recovery from oversold**  
 - **Volume confirmation** (relative to average)  
-- **ADX trend direction (DI+ > DI-)**  
-- **Breakout entry** on new highs with RSI ≥ threshold  
-- **Pullback entry** during dips in confirmed uptrends  
+- **trend direction algo**  
+- **Breakout entry** on new highs with RSI threshold configurable
+- **Pullback entry** during dips in confirmed uptrends
 
 ### 🔁 DCA Conditions
 
@@ -50,7 +50,7 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 
 ### 💰 Sell Conditions
 - **Direct sell** if ROE ≥ target and candle closes red  
-- **Trailing stop** activated above break-even, based on dynamic ATR logic  
+- **Trailing stop** activated above break-even, based on dynamic logic  
 - **Heikin Ashi red candle** confirmation needed to exit on trail  
 - **Partial sells**:
   - Trigger when price is **below unit cost**
@@ -85,10 +85,10 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 | Setting | Purpose |
 |--------|---------|
 | `USE_HA_ENTRY` | Enable Heikin Ashi-based entries |
-| `AGGRESSIVE_MODE` | RSI ≥ 31 + green HA |
-| `ULTRA_AGGRESSIVE_MODE` | RSI ≥ 33 + green HA |
+| `AGGRESSIVE_MODE` | RSI above oversold + green HA |
+| `ULTRA_AGGRESSIVE_MODE` | soften RSI oversold + green HA |
 | `USE_BREAKOUT_ENTRY` | Breakout buys on new highs |
-| `RSI_BUY_LEVEL` | Entry RSI threshold (default: 31) |
+| `RSI_BUY_LEVEL` | Entry RSI threshold (default: 30) |
 | `RSI_SELL_LEVEL` | RSI needed for breakout confirmation |
 
 ---
@@ -121,8 +121,8 @@ It’s ideal for traders who want fewer but higher-conviction trades, smoother D
 | `GAIN` | ROE % required to enable trailing |
 | `TRAILING_PERCENT` | Static fallback trailing %
 | `MIN_PROFIT` | Min profit needed to allow a sell |
-| `MIN_TRAIL_PERCENT` / `MAX_TRAIL_PERCENT` | Dynamic trail bounds via ATR |
-| `USE_ELASTIC_TRAILING` | Uses volatility (ATR) to flex trailing stop distance |
+| `MIN_TRAIL_PERCENT` / `MAX_TRAIL_PERCENT` | Dynamic trail bounds via several metrics |
+| `USE_ELASTIC_TRAILING` | Uses volatility to flex trailing stop distance |
 
 ---
 
@@ -146,7 +146,7 @@ The sidebar shows live stats and context so you can quickly evaluate the market 
 | **ROE** | Current return on equity (% gain/loss over break-even) |
 | **Unit cost** | Your average entry price (break-even) |
 | **Bag value** | Value of your current holdings (if any) |
-| **Uri Strat v2.8.4** | Strategy version running |
+| **Uri Strat v2.9** | Strategy version running |
 | **HA Entry Active** | Indicates if Heikin Ashi entries are enabled |
 | **Breakout Entry Active** | Shows if breakout logic is allowed |
 | **WRI Threshold** | Sensitivity threshold for Wick Ratio Index (used in volatility logic) |
@@ -277,8 +277,6 @@ This example shows Wick_Magic operating on the `USDT-DOGE` pair using 3-minute c
 
 > A great demonstration of Wick_Magic’s ability to handle aggressive moves and still maintain control, logic, and risk management.
 
-Perfect — here is the additional example you requested, formatted to match your current GitHub wiki style in **Markdown**. You can paste it directly under your current "Real Trade Examples" section (after the DOGE case):
-
 ---
 
 ## 10. Real Advanced Trade Example – USDT-BNB Trailing Sell
@@ -308,7 +306,7 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 
 ---
 
-## 🔄 Wick\_Magic v2.8.7 – Internal Update Preview
+## 🔄 Wick\_Magic v2.9.0 – Internal Update Preview
 
 > ⚙️ *Precision Upgrades. Smarter Logic. Greater Control.*
 
@@ -316,7 +314,7 @@ Wick\_Magic v2.8.7 introduces advanced refinements to sniper entries, risk-manag
 
 ---
 
-### 🆕 What's Coming in 2.8.7
+### 🆕 What's Coming in 2.9.1
 
 #### 🌫️ Cloud Re-Entry Zones
 
