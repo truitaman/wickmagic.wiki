@@ -310,7 +310,7 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 
 > ⚙️ *Precision Upgrades. Smarter Logic. Greater Control.*
 
-Wick\_Magic v2.8.7 introduces advanced refinements to sniper entries, risk-managed exits, and adaptive capital scaling. This internal preview highlights the **most important enhancements** shaping the next-gen execution layer — designed for precision traders.
+Wick\_Magic v2.9.0 introduces advanced refinements to sniper entries, risk-managed exits, and adaptive capital scaling. This internal preview highlights the **most important enhancements** shaping the next-gen execution layer — designed for precision traders.
 
 ---
 
@@ -318,7 +318,7 @@ Wick\_Magic v2.8.7 introduces advanced refinements to sniper entries, risk-manag
 
 #### 🌫️ Cloud Re-Entry Zones
 
-Re-entries are now smarter than ever. After a partial exit or cooldown, the strategy detects **high-confidence continuation zones** using dynamic market context — not just price patterns — and engages only if trend conditions are met.
+Re-entries are now smarter than ever. After a partial exit or cooldown, the strategy detects **high-confidence continuation zones** using dynamic market context, and engages only if trend conditions are met.
 
 #### 🔁 Stack-Aware Rebuy Logic
 
