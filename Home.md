@@ -27,7 +27,7 @@ After a partial sell, DCA is frozen until price retraces by FREEZE_BUYDOWN %.
 
 🔄 Big-Drop DCA Reset
 
-If price falls sharply (> 0.75 % by default) from the last DCA, the base resets to the new low, avoiding over-scaling in runaway drops.
+If price falls sharply from the last DCA, the base resets to the new low, avoiding over-scaling in runaway drops.
 
 🏋️ Long-Timeframe Trend Guard
 
