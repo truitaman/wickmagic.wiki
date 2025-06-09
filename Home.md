@@ -56,8 +56,8 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 
 ### ✅ Entry Conditions
 - **Heikin Ashi flip (Red → Green)**  
-- **RSI recovery from oversold**  
-- **Volume confirmation** (relative to average)  
+- **RSI recovery**  
+- **Volume confirmation**  
 - **trend direction algo**  
 - **Breakout entry** on new highs with RSI threshold configurable
 - **Pullback entry** during dips in confirmed uptrends
@@ -65,7 +65,7 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 ### 🔁 DCA Conditions
 
 - Only triggers if price drops more than `DCA_PERCENT_DROP` (default: 2%)
-- Confirms RSI oversold, green Heikin Ashi candle, or bullish WRI before buying
+- Confirms oversold, green Heikin Ashi candle, or bullish WRI before buying
 - **Partial-sell stacking is enabled**:  
   After a partial sell, the strategy **re-opens entry conditions**, allowing DCA or breakout buys if the trend resumes
 - Prevents DCA spam by locking out double buys in the same candle
@@ -83,9 +83,9 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 
 
 ### 🛡️ Risk Protections
-- No duplicate buys within same candle
+- No duplicate buys within the same candle
 - Cooldown enforcement after buys
-- Trailing is cancelled if market reverses below break-even
+- Trailing is cancelled if the market reverses
 - Visual chart annotations guide trader activity
 
 ---
@@ -381,9 +381,7 @@ Over **40 live metrics** are now visible in the sidebar, from capital usage and 
 
 ---
 
-📌 *These updates are being tested internally and will roll out in the next official release.*
-
-Would you like a preview GIF or screenshot block added too?
+📌 *These updates are in production and will roll out in the next official release.*
 
 
 ## 🛍️ Get the Strategy
