@@ -92,14 +92,15 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 
 ## 🔹 4. Strategy Settings (Custom GUI)
 
-### 📦 Essential Controls
+### 📦 Essential Parameters
 
-| Setting | Description | Example |
-|--------|-------------|---------|
-| `TRADING_LIMIT` | Amount used per trade | 50 |
-| `CAPITAL` | Total capital tracked for risk % | 1000 |
-| `PERIOD` | Candle timeframe (minutes) | 5 |
-| `CANDLES_LENGTH` | Lookback for historical calc | 400 |
+| Setting            | Description                                                  | Default |
+|--------------------|--------------------------------------------------------------|--------:|
+| `TRADING_LIMIT`    | Amount used per trade                                        |      50 |
+| `CAPITAL`          | Total capital tracked for risk %                             |    1000 |
+| `PERIOD`           | Candle timeframe (minutes)                                   |       5 |
+| `PERIOD_LONG`      | Long-timeframe period (minutes) for trend guard              |     240 |
+| `CANDLES_LENGTH`   | Lookback for “long” candles (for SMA on PERIOD_LONG candles) |     500 |
 
 ---
 
@@ -113,6 +114,8 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 | `USE_BREAKOUT_ENTRY` | Breakout buys on new highs |
 | `RSI_BUY_LEVEL` | Entry RSI threshold (default: 30) |
 | `RSI_SELL_LEVEL` | RSI needed for breakout confirmation |
+| `RSI_BUY_LEVEL_ULTRA`       | **Ultra-Aggressive entry RSI threshold**                                 |      33 |
+| `RSI_SELL_LEVEL_ULTRA`      | **Breakout/extended entry RSI threshold**                                |      67 |
 
 ---
 
@@ -146,6 +149,16 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 | `MIN_PROFIT` | Min profit needed to allow a sell |
 | `MIN_TRAIL_PERCENT` / `MAX_TRAIL_PERCENT` | Dynamic trail bounds via several metrics |
 | `USE_ELASTIC_TRAILING` | Uses volatility to flex trailing stop distance |
+
+---
+
+### 🛡️ Risk & Protections
+
+| Setting                   | Description                                                          | Default  |
+|---------------------------|----------------------------------------------------------------------|---------:|
+| `SMART_CAPITAL`           | Enable Hard-Stop capital management                                   |   false  |
+| `SMART_CAPITAL_THRESHOLD` | Capital % usage to trigger Hard-Stop                                 |    90 %  |
+| `HARD_REDUCTION`          | % of bag to sell when Hard-Stop triggers                             |    50 %  |
 
 ---
 
