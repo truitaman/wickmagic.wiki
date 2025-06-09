@@ -132,11 +132,14 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 
 ### 💸 DCA Scaling Logic
 
-| Setting | Description |
-|--------|-------------|
-| `DCA_PERCENT_DROP` | Drop required to DCA (default 2%) |
-| `DCA_AGGRESSIVE_RANGE` | Extra scaling during hard falls |
-| `FORCE_DCA_ALWAYS_ON` | Ignores logic and always DCA on drop (not recommended) |
+| Setting                   | Description                                                                  | Default   |
+|---------------------------|------------------------------------------------------------------------------|----------:|
+| `DCA_PERCENT_DROP`        | Drop required to DCA (standard zone reset)                                   |     2 %   |
+| `DCA_AGGRESSIVE_RANGE`    | Extra scaling multiplier thresholds (e.g., 2 % → ×2)                         |     2 %   |
+| `MAX_DCA_TRADES`          | Max DCA buys per zone                                                        |       3   |
+| `DCA_ZONE_THRESHOLD`      | % spacing per DCA tranche                                                     |   0.5 %   |
+| `FREEZE_BUYDOWN`          | Freeze DCA until price falls this % from last partial-sell price             |   0.75 %  |
+| `FORCE_DCA_ALWAYS_ON`     | Ignores conditions; force-DCA on every drop  
 
 ---
 
@@ -169,6 +172,24 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 | `ENABLE_LOGGING` | Enable console logs |
 | `STDV` | BB standard deviation for WRI |
 | `SMAPERIOD` | Period for BB/WRI calculations |
+
+---
+
+| Setting                     | Description                                      | Default |
+|-----------------------------|--------------------------------------------------|--------:|
+| `VOLUME_THRESHOLD_LOW`      | Min relative volume                              |    0.1 |
+| `VOLUME_THRESHOLD_HIGH`     | Max relative volume                              |    1.0 |
+| `VOLUME_LOOKBACK`           | Candles used to average volume                   |    100 |
+| `WRI_THRESHOLD`             | Wick Ratio Index threshold                       |    0.5 |
+| `USE_TREND`                 | Enable long-term SMA trend guard                 |    true |
+
+## 🔹 4. Visuals & Chart Annotations
+
+- **Trailing Stop**: `🤣 trailing the f*ck out of it`  
+- **Partial-Sell zones**: `⚙️ partial SELL` & `⚙️ Next Partial Sell`  
+- **DCA Freeze**: `⛔ DCA Freeze` after partial sells  
+- **Smart-Capital Alert**: `💸 Waiting for Heavy Reduction` when Hard-Stop is active  
+- **Buy Marks**: Ultra, Aggressive, HA-flip, Double-Green, Breakout, Pullback, Re-entries
 
 ---
 
@@ -216,12 +237,6 @@ The sidebar shows live stats and context so you can quickly evaluate the market 
 | **Trend Level** | Market strength weak / moderate / strong |
 | **Partial SELL Active** | Shows if a partial sell is currently active or being monitored |
 
-
-Wick_Magic shows live visual feedback on your Gunbot chart:
-- 🔁 **Trailing Stop line**
-- 💸 **Partial Sell zones**
-- 🟥 **DCA freeze levels**
-- ✅ **Buy marks**
 
 It also logs each major decision (entry, sell, DCA) in the console and sends GUI notifications.
 
