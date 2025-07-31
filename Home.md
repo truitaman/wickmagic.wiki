@@ -140,7 +140,7 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 | `STDV`                  | BB standard deviation for WRI             |   1.25  |
 | `SMAPERIOD`             | SMA period for BB/WRI calculations        |     50  |
 | `BREAKOUT_BARS`         | Lookback bars for breakout highs          |     50  |
-| `USE_TREND`             | Enable long-term SMA trend guard          |  false  |
+| `USE_TREND`             | Enable trend Algo (Can take time to enter)|  false  |
 
 ---
 
