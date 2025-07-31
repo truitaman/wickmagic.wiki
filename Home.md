@@ -94,94 +94,104 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 
 ### 📦 Essential Parameters
 
-| Setting            | Description                                                  | Default |
-|--------------------|--------------------------------------------------------------|--------:|
-| `TRADING_LIMIT`    | Amount used per trade                                        |      50 |
-| `CAPITAL`          | Total capital tracked for risk %                             |    1000 |
-| `PERIOD`           | Candle timeframe (minutes)                                   |       5 |
-| `PERIOD_LONG`      | Long-timeframe period (minutes) for trend guard              |     240 |
-| `CANDLES_LENGTH`   | Lookback for “long” candles (for SMA on PERIOD_LONG candles) |     500 |
+| Setting                | Description                                                | Default |
+|------------------------|------------------------------------------------------------|--------:|
+| `CAPITAL`              | Total capital used to calculate exposure and DCA scaling   |   1000  |
+| `TRADING_LIMIT`        | Amount used per individual trade                           |     20  |
+| `PERIOD`               | Candle period in minutes                                   |      5  |
+| `PERIOD_LONG`          | Long candle period for trend guard                         |    240  |
+| `CANDLES_LENGTH`       | Candle history length                                      |    400  |
+| `MIN_VOLUME_TO_SELL`   | Min position value allowed to sell                         |      5  |
+| `IGNORE_TRADES_BEFORE` | Ignore trades before this timestamp                        |    "0"  |
+| `KEEP_QUOTE`           | Retain part of quote balance (e.g., for holding a token)   |      0  |
+| `BUY_ENABLED`          | Allow placing buy orders                                   |   true  |
+| `SELL_ENABLED`         | Allow placing sell orders                                  |   true  |
 
 ---
 
 ### 🧠 Entry Configuration
 
-| Setting | Purpose |
-|--------|---------|
-| `USE_HA_ENTRY` | Enable Heikin Ashi-based entries |
-| `AGGRESSIVE_MODE` | RSI above oversold + green HA |
-| `ULTRA_AGGRESSIVE_MODE` | soften RSI oversold + green HA |
-| `USE_BREAKOUT_ENTRY` | Breakout buys on new highs |
-| `RSI_BUY_LEVEL` | Entry RSI threshold (default: 30) |
-| `RSI_SELL_LEVEL` | RSI needed for breakout confirmation |
-| `RSI_BUY_LEVEL_ULTRA`       | **Ultra-Aggressive entry RSI threshold**                                 |      33 |
-| `RSI_SELL_LEVEL_ULTRA`      | **Breakout/extended entry RSI threshold**                                |      67 |
+| Setting                    | Purpose                                                         | Default |
+|----------------------------|-----------------------------------------------------------------|--------:|
+| `USE_HA_ENTRY`             | Enable Heikin Ashi-based entries                                |   true  |
+| `AGGRESSIVE_MODE`          | Enable aggressive entries (early on green HA + RSI)             |  false  |
+| `ULTRA_AGGRESSIVE_MODE`    | Enable ultra aggressive (softer RSI oversold + green HA)        |  false  |
+| `USE_HA_TWO_ENTRY`         | Use Heikin Ashi Entry with two green candles                      |  false  |
+| `USE_BREAKOUT_ENTRY`       | Breakout buys on new highs                                      |   true  |
+| `BREAKOUT_NO_TREND`        | Allow breakout even with no strong trend                        |  false  |
+| `ALLOW_STACKING_BREAKOUTS` | Allow stacking breakouts after partial sells                    |  false  |
+| `PULLBACK_TEC`             | Allow pullback technical entries                                |   true  |
+| `PULLBACK_NO_TREND`        | Allow pullback without strong trend                             |  false  |
+| `RSI_BUY_LEVEL`            | Entry RSI threshold                                             |     30  |
+| `RSI_SELL_LEVEL`           | RSI needed for breakout confirmation                            |     70  |
+| `RSI_BUY_LEVEL_ULTRA`      | Ultra-aggressive entry RSI threshold                            |     31  |
+| `RSI_SELL_LEVEL_ULTRA`     | Breakout/extended entry RSI threshold                           |     71  |
 
 ---
 
 ### 📊 Volume & Trend Filters
 
-| Setting | Purpose |
-|--------|---------|
-| `VOLUME_THRESHOLD_LOW` | Min relative volume |
-| `VOLUME_THRESHOLD_HIGH` | Max volume allowed |
-| `VOLUME_LOOKBACK` | Candles used to average volume |
-| `WRI_THRESHOLD` | Wick Ratio Index (volatility entry filter) |
+| Setting                 | Purpose                                   | Default |
+|-------------------------|-------------------------------------------|--------:|
+| `VOLUME_THRESHOLD_LOW`  | Min relative volume                       |    0.2  |
+| `VOLUME_THRESHOLD_HIGH` | Max relative volume                       |      2  |
+| `VOLUME_LOOKBACK`       | Candles used to average volume            |     50  |
+| `WRI_THRESHOLD`         | Wick Ratio Index (volatility entry filter)|    0.2  |
+| `STDV`                  | BB standard deviation for WRI             |   1.25  |
+| `SMAPERIOD`             | SMA period for BB/WRI calculations        |     50  |
+| `BREAKOUT_BARS`         | Lookback bars for breakout highs          |     50  |
+| `USE_TREND`             | Enable long-term SMA trend guard          |  false  |
 
 ---
 
 ### 💸 DCA Scaling Logic
 
-| Setting                   | Description                                                                  | Default   |
-|---------------------------|------------------------------------------------------------------------------|----------:|
-| `DCA_PERCENT_DROP`        | Drop required to DCA (standard zone reset)                                   |     2 %   |
-| `DCA_AGGRESSIVE_RANGE`    | Extra scaling multiplier thresholds (e.g., 2 % → ×2)                         |     2 %   |
-| `MAX_DCA_TRADES`          | Max DCA buys per zone                                                        |       3   |
-| `DCA_ZONE_THRESHOLD`      | % spacing per DCA tranche                                                     |   0.5 %   |
-| `FREEZE_BUYDOWN`          | Freeze DCA until price falls this % from last partial-sell price             |   0.75 %  |
-| `FORCE_DCA_ALWAYS_ON`     | Ignores conditions; force-DCA on every drop  
+| Setting                 | Description                                                  | Default |
+|-------------------------|--------------------------------------------------------------|--------:|
+| `FORCE_DCA_ALWAYS_ON`   | Ignore conditions and force DCA on every drop                |  false  |
+| `DCA_PERCENT_DROP`      | Drop (%) required to DCA from last buy                       |      1  |
+| `DCA_ZONE_THRESHOLD`    | % spacing between DCA buys in same zone                      |    0.5  |
+| `MAX_DCA_TRADES`        | Max DCA buys per zone                                       |      2  |
+| `DCA_AGGRESSIVE_RANGE`  | Extra scaling for aggressive DCA (% drop)                    |      3  |
+| `FREEZE_BUYDOWN`        | Freeze DCA until price falls this % from last partial sell   |    0.5  |
 
 ---
 
 ### 📈 Profit & Trailing Controls
 
-| Setting | Description |
-|--------|-------------|
-| `GAIN` | ROE % required to enable trailing |
-| `TRAILING_PERCENT` | Static fallback trailing %
-| `MIN_PROFIT` | Min profit needed to allow a sell |
-| `MIN_TRAIL_PERCENT` / `MAX_TRAIL_PERCENT` | Dynamic trail bounds via several metrics |
-| `USE_ELASTIC_TRAILING` | Uses volatility to flex trailing stop distance |
+| Setting                  | Description                                             | Default |
+|--------------------------|---------------------------------------------------------|--------:|
+| `MIN_PROFIT`             | Minimum profit (%) to allow a sell                      |   0.7   |
+| `GAIN`                   | Target ROE (%) to enable trailing or sell               |   1.5   |
+| `AGGRESSIVE_EXIT`        | Require one red HA candle to exit                       |  false  |
+| `PARTIALS`               | Enable partial sell before full exit                    |   true  |
+| `PARTIAL_SELL_LEGACY`    | Use legacy fast partial sell mode                       |   true  |
+| `TRAILING_PERCENT`       | Static fallback trailing %                              |   0.5   |
+| `MIN_TRAIL_PERCENT`      | Minimum dynamic trail %                                 |   0.3   |
+| `MAX_TRAIL_PERCENT`      | Maximum dynamic trail %                                 |     2   |
+| `TRAILING_TIGHT_PERCENT` | Minimal trailing % for high-volatility market           |   0.1   |
+| `USE_ELASTIC_TRAILING`   | Use volatility to flex trailing stop distance           |   true  |
 
 ---
 
 ### 🛡️ Risk & Protections
 
-| Setting                   | Description                                                          | Default  |
-|---------------------------|----------------------------------------------------------------------|---------:|
-| `SMART_CAPITAL`           | Enable Hard-Stop capital management                                   |   false  |
-| `SMART_CAPITAL_THRESHOLD` | Capital % usage to trigger Hard-Stop                                 |    90 %  |
-| `HARD_REDUCTION`          | % of bag to sell when Hard-Stop triggers                             |    50 %  |
+| Setting                   | Description                                    | Default |
+|---------------------------|------------------------------------------------|--------:|
+| `SMART_CAPITAL`           | Enable hard-stop capital management            |  false  |
+| `SMART_CAPITAL_THRESHOLD` | Capital % usage to trigger hard-stop           |     90  |
+| `HARD_REDUCTION`          | % of bag to sell when hard-stop triggers       |     20  |
 
 ---
 
 ### ⚙️ Technical Behavior
 
-| Setting | Description |
-|--------|-------------|
-| `ENABLE_LOGGING` | Enable console logs |
-| `STDV` | BB standard deviation for WRI |
-| `SMAPERIOD` | Period for BB/WRI calculations |
+| Setting               | Description                                  | Default |
+|-----------------------|----------------------------------------------|--------:|
+| `ENABLE_LOGGING`      | Enable console logs                          |   true  |
+| `DCA_HEAL_ENABLED`    | Heal a bag from another strategy             |  false  |
+| `DCA_HEAL_TIMEOUT_HRS`| Hours before auto-healing the bag            |     24  |
 
----
-
-| Setting                     | Description                                      | Default |
-|-----------------------------|--------------------------------------------------|--------:|
-| `VOLUME_THRESHOLD_LOW`      | Min relative volume                              |    0.1 |
-| `VOLUME_THRESHOLD_HIGH`     | Max relative volume                              |    1.0 |
-| `VOLUME_LOOKBACK`           | Candles used to average volume                   |    100 |
-| `WRI_THRESHOLD`             | Wick Ratio Index threshold                       |    0.5 |
-| `USE_TREND`                 | Enable long-term SMA trend guard                 |    true |
 
 ## 🔹 4. Visuals & Chart Annotations
 
@@ -189,7 +199,7 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 - **Partial-Sell zones**: `⚙️ partial SELL` & `⚙️ Next Partial Sell`  
 - **DCA Freeze**: `⛔ DCA Freeze` after partial sells  
 - **Smart-Capital Alert**: `💸 Waiting for Heavy Reduction` when Hard-Stop is active  
-- **Buy Marks**: Ultra, Aggressive, HA-flip, Double-Green, Breakout, Pullback, Re-entries
+- **Buy Notifications**: Ultra, Aggressive, HA-flip, Double-Green, Breakout, Pullback, Re-entries
 
 ---
 
@@ -197,46 +207,45 @@ Two modes—fast legacy and grouped—each with his own features, for now don't 
 
 The sidebar shows live stats and context so you can quickly evaluate the market state, your position, and what the strategy is doing.
 
-| Label | Description |
-|-------|-------------|
-| **Pair** | The current trading pair (e.g., USDT - WIF) |
-| **ROE** | Current return on equity (% gain/loss over break-even) |
-| **Unit cost** | Your average entry price (break-even) |
-| **Bag value** | Value of your current holdings (if any) |
-| **Uri Strat v2.9** | Strategy version running |
-| **HA Entry Active** | Indicates if Heikin Ashi entries are enabled |
-| **Breakout Entry Active** | Shows if breakout logic is allowed |
-| **WRI Threshold** | Sensitivity threshold for Wick Ratio Index (used in volatility logic) |
-| **TotalCapital** | Total capital set in strategy (used to calculate usage %) |
-| **Used Capital** | Sum of all active buy orders in USDT |
-| **Capital Used (%)** | Capital usage as a percentage of TotalCapital |
-| **Drop Since Last Buy** | Price drop percentage from the last buy |
-| **DCA Ready** | If true, DCA is allowed right now based on strategy logic |
-| **Heikin Color** | Current Heikin Ashi candle color (`green` = bullish) |
-| **USDT disponible** | Free quote balance available to spend |
-| **WIF en cartera** | Current asset holdings (in base currency) |
-| **Bullish WRI / Bearish WRI** | Wick Ratio Index readings for bullish or bearish setups |
-| **Current Volume** | Current candle volume |
-| **Average Volumen** | Average volume over lookback period |
-| **WRI Rank** | Relative wick size over price range (used in entry filters) |
-| **Dca in Range%** | Count of buys that are within defined DCA zone (e.g., 1 of 3 max DCA) |
-| **DCA Drop (%)** | Real-time price drop from last buy |
-| **Aggressive DCA Range** | Additional DCA trigger range under aggressive mode |
-| **Buy Cooloff** | Status of buy cooldown (prevents repeated buys in the same candle) |
-| **Last Buy Price** | The price at which the last buy was executed |
-| **Days Trading** | Number of days since the first order in this trading session |
-| **Total Volume** | Total USDT volume involved in trades for this session |
-| **Realized P&L** | Net profit from completed trades |
-| **Unrealized P&L** | Floating P&L on current bag (not yet sold) |
-| **Target Exit** | Calculated price to meet `GAIN` % above break-even |
-| **Trailing Active** | Shows if trailing stop is currently active |
-| **Trailing Stop** | Current trailing stop price (if any) |
-| **% Dynamic Trailing** | Trailing distance |
-| **Mode** | Strategy state: BUY or SELL |
-| **Elastic Trailing** | If enabled, trailing adapts to volatility of the market |
-| **Trend Level** | Market strength weak / moderate / strong |
-| **Partial SELL Active** | Shows if a partial sell is currently active or being monitored |
-
+| Label                      | Description                                                                 |
+|----------------------------|-----------------------------------------------------------------------------|
+| **Pair**                   | The current trading pair (e.g., USDT - BTC)                                 |
+| **ROE**                    | Current return on equity (% gain/loss over break-even)                      |
+| **Unit cost**              | Your average entry price (break-even)                                       |
+| **Bag value**              | Value of your current holdings (if any)                                     |
+| **Wick Magic RC2.9.3**     | Strategy version running                                                    |
+| **HA Entry Active**        | Indicates if Heikin Ashi entries are enabled                                |
+| **Breakout Entry Active**  | Shows if breakout logic is allowed                                          |
+| **WRI Threshold**          | Sensitivity threshold for Wick Ratio Index (used in volatility logic)       |
+| **TotalCapital**           | Total capital set in strategy (used to calculate usage %)                   |
+| **Used Capital**           | Sum of all active buy orders in USDT                                        |
+| **Capital Used (%)**       | Capital usage as a percentage of Total Capital                              |
+| **Drop Since Last Buy**    | Price drop percentage from the last buy                                     |
+| **DCA Ready**              | If true, DCA is allowed right now based on DCA algo                         |
+| **Heikin Color**           | Current Heikin Ashi candle color (`green` = bullish)                        |
+| **Base available**         | Free quote balance available to spend                                       |
+| **Quote in Wallet**        | Current asset holdings (in base currency)                                   |
+| **Bullish WRI / Bearish WRI** | Wick Ratio Index readings for bullish or bearish setups                  |
+| **Current Volume**         | Current candle volume                                                       |
+| **Average Volume**         | Average volume over lookback period                                         |
+| **WRI Rank**               | Relative Wick Ratio Index over price range                                  |
+| **Dca in Range%**          | Count of buys that are within the defined DCA zone (e.g., 1 of 3 max DCA)   |
+| **DCA Drop (%)**           | Real-time price drop from last buy                                          |
+| **Aggressive DCA Range**   | Additional DCA trigger range under aggressive mode                          |
+| **Buy Cooloff**            | Status of buy cooldown (prevents repeated buys in the same candle)          |
+| **Last Buy Price**         | The price at which the last buy was executed                                |
+| **Days Trading**           | Number of days since the first order in this trading session                |
+| **Total Volume**           | Total USDT volume involved in trades for this session                       |
+| **Realized P&L**           | Net profit from completed trades                                            |
+| **Unrealized P&L**         | Floating P&L on current bag (not yet sold)                                  |
+| **Target Exit**            | Calculated price to meet `GAIN` % above break-even                          |
+| **Trailing Active**        | Shows if trailing stop is currently active                                  |
+| **Trailing Stop**          | Current trailing stop price (if any)                                        |
+| **% Dynamic Trailing**     | Trailing distance                                                           |
+| **Mode**                   | Strategy state: BUY or SELL                                                 |
+| **Elastic Trailing**       | If enabled, trailing adapts to the volatility of the market                     |
+| **Trend Level**            | Market strength weak / moderate / strong                                    |
+| **Partial SELL Active**    | Shows if a partial sell is currently active or being monitored              |
 
 It also logs each major decision (entry, sell, DCA) in the console and sends GUI notifications.
 
