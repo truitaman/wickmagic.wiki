@@ -9,7 +9,7 @@ _Trade like a sniper. No noise, just clean logic._
 **Wick_Magic** is a powerful, precision-driven trading strategy custom-built for Gunbot. It avoids noisy indicators and unreliable signals by focusing on real market structure and volatility logic.
 
 Wick_Magic combines:
-- 🎯 **Smart entries** based on candle color, RSI, ADX, breakouts, volume, trend and more
+- 🎯 **Smart entries** based on candle color, RSI, ADX, breakouts, volume, own trend algo and more
 - 💰 **Partial exit logic** for safer recovery from drawdowns, smart algo with configurable minimal profit to exit
 - 🔁 **Dynamic DCA** with risk filters and smart capital usage
 - 📉 **Volatility-based trailing stops** using own algo  
