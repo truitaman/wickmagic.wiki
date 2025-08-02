@@ -323,19 +323,17 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ## 🔎 8. Real Trade Example – Sniper Execution
 
-This chart shows Wick_Magic in action on the `USDT-BNB` pair using 3-minute candles:
+This chart shows Wick_Magic in action on the `USDT-BNB` pair using 5-minute candles:
 
-![Wick Magic Example Trade](https://github.com/user-attachments/assets/cc3769b1-83d2-4223-831b-d8514bdd8001)
+<img width="2559" height="1247" alt="image" src="https://github.com/user-attachments/assets/f7d52c36-2241-4582-bc7e-20268b34750c" />
 
 
 ### 🎯 Example Breakdown
 
-- ✅ **Green arrow**: Buy triggered by HA flip + RSI recovery  
-- 🟠 **Orange arrow**: Sell triggered by Elastic trailing & red HA confirmation  
-- The second trade stack re-entered after a pullback was detected, as conditions aligned again  
-- No DCA was used in this example — clean entries with tight logic
+- ✅ **Green arrows**: Buy triggered by Pullback, BreakOut or DCA.
+- 🟠 **Orange arrow**: Sell triggered by Partial sell or Elastic trailing after profit is achieved.
 
-> This demonstrates Wick_Magic’s ability to cut through sideways action and enter only on clear signals — no random noise, no overtrading.
+> This demonstrates Wick_Magic’s ability to cut through Pump / Dumps and sideways action and enter only on clear signals — no random noise, no overtrading.
 
 ---
 
