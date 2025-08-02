@@ -325,8 +325,7 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 This chart shows Wick_Magic in action on the `USDT-BNB` pair using 5-minute candles:
 
-<img width="2559" height="1247" alt="image" src="https://github.com/user-attachments/assets/f7d52c36-2241-4582-bc7e-20268b34750c" />
-
+<img width="2559" height="1128" alt="Wick Magic USDT-BNB" src="https://github.com/user-attachments/assets/a316d8e6-e56d-42d7-ad65-9925af4dfac7" />
 
 ### 🎯 Example Breakdown
 
