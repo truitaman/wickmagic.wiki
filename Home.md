@@ -17,6 +17,79 @@ Wick_Magic combines:
 
 It’s ideal for traders who want fewer but higher-conviction trades, smoother DCA scaling, and safe, logic-driven exits.
 
+## What’s New Since v2.9.5
+
+🧊 **DCA Freeze Threshold (%)**  
+After a partial sell, DCA is frozen until price retraces by the configured **DCA Freeze Threshold (%)** from the last partial sell price.
+
+🔄 **DCA Trigger Drop (%) Base Reset**  
+If price falls sharply from the last DCA, the DCA base resets using the latest low, controlled by **DCA Trigger Drop (%)**.
+
+🏋️ **Candle Period (long)**  
+Now you can use the **Candle Period (long)** setting to apply a long-timeframe trend filter that blocks buys and DCA in clear downtrends.
+
+📐 **Min Dynamic Trail (%) / Max Dynamic Trail (%)**  
+The trailing stop uses both **Min Dynamic Trail (%)** and **Max Dynamic Trail (%)** to set a volatility-based range.  
+Includes **Minimal trailing possible** for high-speed volatility markets.
+
+💸 **Enable Partial Sell** & **Use Legacy Fast Partial Sell**  
+Improved partial-sell engine:  
+- **Enable Partial Sell** for grouped partials  
+- **Use Legacy Fast Partial Sell** for fast legacy partials  
+Both are user-selectable and provide enhanced drawdown protection.
+
+---
+
+🟢 **Allow Breakout After Partial / Really aggressive**  
+After a partial sell, you can allow stacking breakouts using the **Allow Breakout After Partial / Really aggressive** option.
+
+🟧 **Enable Aggressive Entry** & **Enable Ultra Aggressive Entry**  
+Choose **Enable Aggressive Entry** or **Enable Ultra Aggressive Entry** for more responsive entry signals, based on stricter or softer market criteria.
+
+🟩 **Buy Enabled** & **Sell Enabled**  
+New in the GUI: turn on/off all buy and sell orders at any time using **Buy Enabled** and **Sell Enabled**.
+
+🔄 **Use Heikin Ashi Entry 2 Greens**  
+Option to require two consecutive green Heikin Ashi candles for entries, via **Use Heikin Ashi Entry 2 Greens**.
+
+🟠 **Enable Elastic Trailing**  
+Enable **Enable Elastic Trailing** to make trailing stops dynamic and volatility-reactive.
+
+🧰 **Enable Hard Stop / Usage Threshold (%) / Hard Reduction (%)**  
+Enhanced capital management with  
+- **Enable Hard Stop**  
+- **Usage Threshold (%)**  
+- **Hard Reduction (%)**
+
+🟦 **Enable Console Logging**  
+Switch on detailed console logs for advanced troubleshooting.
+
+🟨 **Heal a bag from another strategy / Heal Time out - Set value in Hours**  
+Experimental: Use **Heal a bag from another strategy** and **Heal Time out - Set value in Hours** to recover stuck bags from external sources.
+
+---
+
+### What’s new in RC 2.9.3
+
+- **Keep Quote of coin/token**  
+  Retain a portion of your quote balance (e.g., BTC or any other shitcoin) with **Keep Quote of coin/token**.
+
+- **Ignore Trades Before**  
+  Avoid other old trades interfering with your new Gunbot trading cycle via **Ignore Trades Before**.
+
+- **Buy Enabled & Sell Enabled**  
+  Instantly enable or disable all buys and sells from the GUI.
+
+- **Use Heikin Ashi Entry 2 Greens**  
+  Require two green HA candles for safer confirmation before entry.
+
+- **Expanded Sidebar and Logging**  
+  More real-time stats and visual chart notifications for every buy, sell, partial, DCA, trailing and hard stop event.
+
+---
+
+**All these features are available and configurable from the GUI as of this release.**
+
 ---
 
  1. What’s New in v2.9.5
