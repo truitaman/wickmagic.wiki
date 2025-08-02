@@ -413,6 +413,30 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 
 ---
 
+## 11. Real Advanced Trade Example – USDT-ETH Enforcing Always DCA if conditions met
+
+A powerful display of Wick\_Magic with always DCA, effective Partial Sell & **elastic trailing** smart ROE-based exits on the `USDT-ETH` pair
+
+<img width="2559" height="1439" alt="Wick Magic USDT-ETH" src="https://github.com/user-attachments/assets/c21cf17f-7583-43da-a0c7-3d863e49d515" />
+
+---
+
+### 📊 Scenario Overview
+
+* ✅ **Green arrows**: Entry points triggered by Heikin Ashi color shift + Algo confirmation
+* 🟠 **Orange arrows**: Partial Sell targets met, recovering base for next DCA on real downtrends
+
+---
+
+### 🧠 What You Learn From This Example
+
+* Elastic trailing helps secure gains without premature exits
+* HA + RSI + trend confluence enables sniper entries with low noise
+* After a strong move, the strategy protected profits without risking re-entry too early
+* Confidence-based exits avoid scalping or emotional trades — logic leads
+
+---
+
 ## 🔄 Wick\_Magic v2.9.0 – Internal Update Preview
 
 > ⚙️ *Precision Upgrades. Smarter Logic. Greater Control.*
