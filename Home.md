@@ -323,9 +323,9 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ## 🔎 8. Real Trade Example – Sniper Execution
 
-This chart shows Wick_Magic in action on the `USDT-BNB` pair using 5-minute candles:
+This chart shows Wick_Magic in action on the `USDT-BNB` pair using 5-minute candles at Binance Exchange:
 
-<img width="1834" height="1065" alt="Wick Magic USDT-BNB" src="https://github.com/user-attachments/assets/22da6eea-77f4-4a04-8056-ccbbccab73e4" />
+<img width="1264" height="540" alt="Wick Magic USDT-BNB" src="https://github.com/user-attachments/assets/2878610a-6f22-41b1-be90-a67151e04ba0" />
 
 ### 🎯 Example Breakdown
 
