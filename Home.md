@@ -417,7 +417,7 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 
 A powerful display of Wick\_Magic with always DCA, effective Partial Sell & **elastic trailing** smart ROE-based exits on the `USDT-ETH` pair
 
-<img width="2559" height="1439" alt="Wick Magic USDT-ETH" src="https://github.com/user-attachments/assets/c21cf17f-7583-43da-a0c7-3d863e49d515" />
+<img width="1279" height="719" alt="Wick Magic USDT-ETH" src="https://github.com/user-attachments/assets/1db94276-e92a-4dd4-b87a-bb33b8a4e925" />
 
 ---
 
