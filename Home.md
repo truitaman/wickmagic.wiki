@@ -92,29 +92,6 @@ Experimental: Use **Heal a bag from another strategy** and **Heal Time out - Set
 
 ---
 
- 1. What’s New in v2.9.5
-
-🧊 DCA Freeze Zones
-
-After a partial sell, DCA is frozen until price retraces by FREEZE_BUYDOWN %.
-
-🔄 Big-Drop DCA Reset
-
-If price falls sharply from the last DCA, the base resets to the new low, avoiding over-scaling in runaway drops.
-
-🏋️ Long-Timeframe Trend Guard
-
-Fetches customizable “long” candles (PERIOD_LONG) blocking buys/DCA in clear downtrends.
-
-📐 Dynamic Trailing
-
-Volatility-based trail stops with configurable min/max bounds (MIN_TRAIL_PERCENT, MAX_TRAIL_PERCENT), plus ADX confirmation.
-
-💸 Enhanced Partial-Sell Engine
-
-Two modes—fast legacy and grouped—each with his own features, for now don't toggle off.
-
-
 ## 🔹 2. Installation Guide
 
 1. Set your preferred settings via GUI.
