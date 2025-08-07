@@ -459,7 +459,7 @@ Re-entries are now smarter than ever. After a partial exit or cooldown, the stra
 
 #### 🔁 Stack-Aware Rebuy Logic
 
-The engine tracks trade stack activity and reopens positions only when **valid recovery conditions** are present. No more random rebuys after partial sells — entries are logic-justified and clean.
+The engine tracks trade stack activity and reopens positions only when **valid recovery conditions** are present. No random rebuys after partial sells — entries are logic-justified and clean.
 
 #### 🧊 Visual DCA Freeze Zones
 
@@ -495,7 +495,7 @@ Over **40 live metrics** are now visible in the sidebar, from capital usage and 
 
 ---
 
-📌 *These updates are in production and will roll out in the next official release.*
+📌 *These updates are in production.*
 
 
 ## 🛍️ Get the Strategy
