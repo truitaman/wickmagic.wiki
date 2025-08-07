@@ -157,104 +157,97 @@ Trailing stops are now even smarter: if price dumps fast, the trailing base is r
 
 ### 📦 Essential Parameters
 
-| Setting                | Description                                                | Default |
-|------------------------|------------------------------------------------------------|--------:|
-| `CAPITAL`              | Total capital used to calculate exposure and DCA scaling   |   1000  |
-| `TRADING_LIMIT`        | Amount used per individual trade                           |     20  |
-| `PERIOD`               | Candle period in minutes                                   |      5  |
-| `PERIOD_LONG`          | Long candle period for trend guard                         |    240  |
-| `CANDLES_LENGTH`       | Candle history length                                      |    400  |
-| `MIN_VOLUME_TO_SELL`   | Min position value allowed to sell                         |      5  |
-| `IGNORE_TRADES_BEFORE` | Ignore trades before this timestamp                        |    "0"  |
-| `KEEP_QUOTE`           | Retain part of quote balance (e.g., for holding a token)   |      0  |
-| `BUY_ENABLED`          | Allow placing buy orders                                   |   true  |
-| `SELL_ENABLED`         | Allow placing sell orders                                  |   true  |
+| Setting                     | Description                                                | Default |
+|-----------------------------|------------------------------------------------------------|--------:|
+| Total Capital               | Total capital used to calculate exposure and DCA scaling   |   1000  |
+| Trade Size Per Entry        | Amount used per individual trade                           |     20  |
+| Candle Period (min)         | Candle period in minutes                                   |      5  |
+| Candle Period (long)        | Long candle period for trend guard                         |    240  |
+| Candle History Length       | Candle history length                                      |    400  |
+| Min Position Value to Sell  | Min position value allowed to sell                         |      5  |
+| Ignore Trades Before        | Ignore trades before this timestamp                        |    "0"  |
+| Keep Quote of coin/token    | Retain part of quote balance (e.g., for holding a token)   |      0  |
+| Buy Enabled                 | Allow placing buy orders                                   |   true  |
+| Sell Enabled                | Allow placing sell orders                                  |   true  |
 
 ---
 
 ### 🧠 Entry Configuration
 
-| Setting                    | Purpose                                                         | Default |
-|----------------------------|-----------------------------------------------------------------|--------:|
-| `USE_HA_ENTRY`             | Enable Heikin Ashi-based entries                                |   true  |
-| `AGGRESSIVE_MODE`          | Enable aggressive entries (early on green HA + RSI)             |  false  |
-| `ULTRA_AGGRESSIVE_MODE`    | Enable ultra aggressive (softer RSI oversold + green HA)        |  false  |
-| `USE_HA_TWO_ENTRY`         | Use Heikin Ashi Entry with two green candles                      |  false  |
-| `USE_BREAKOUT_ENTRY`       | Breakout buys on new highs                                      |   true  |
-| `BREAKOUT_NO_TREND`        | Allow breakout even with no strong trend                        |  false  |
-| `ALLOW_STACKING_BREAKOUTS` | Allow stacking breakouts after partial sells                    |  false  |
-| `PULLBACK_TEC`             | Allow pullback technical entries                                |   true  |
-| `PULLBACK_NO_TREND`        | Allow pullback without strong trend                             |  false  |
-| `RSI_BUY_LEVEL`            | Entry RSI threshold                                             |     30  |
-| `RSI_SELL_LEVEL`           | RSI needed for breakout confirmation                            |     70  |
-| `RSI_BUY_LEVEL_ULTRA`      | Ultra-aggressive entry RSI threshold                            |     31  |
-| `RSI_SELL_LEVEL_ULTRA`     | Breakout/extended entry RSI threshold                           |     71  |
+| Setting                                | Purpose                                                         | Default |
+|-----------------------------------------|-----------------------------------------------------------------|--------:|
+| Enable Heikin Ashi Entries              | Enable Heikin Ashi-based entries                                |   true  |
+| Enable Aggressive Entry                 | Enable aggressive entries (early on green HA + RSI)             |  false  |
+| Enable Ultra Aggressive Entry           | Enable ultra aggressive (softer RSI oversold + green HA)        |  false  |
+| Use Heikin Ashi Entry 2 Greens          | Use Heikin Ashi Entry with two green candles                    |  false  |
+| Enable BreakOut Entry                   | Breakout buys on new highs                                      |   true  |
+| Allow Breakout Without Trend            | Allow breakout even with no strong trend                        |  false  |
+| Allow Stacking BreakOuts After Partial  | Allow stacking breakouts after partial sells                    |  false  |
+| Allow Pullback Entry (Technical)        | Allow pullback technical entries                                |   true  |
+| Allow Pullback Without Trend            | Allow pullback without strong trend                             |  false  |
+| Entry RSI Level                         | Entry RSI threshold                                             |     30  |
+| BreakOut Entry RSI Level                | RSI needed for breakout confirmation                            |     70  |
+| Ultra Aggressive Entry RSI Level        | Ultra-aggressive entry RSI threshold                            |     31  |
+| Ultra BreakOut Entry RSI Level          | Breakout/extended entry RSI threshold                           |     71  |
+
 
 ---
 
 ### 📊 Volume & Trend Filters
 
-| Setting                 | Purpose                                   | Default |
-|-------------------------|-------------------------------------------|--------:|
-| `VOLUME_THRESHOLD_LOW`  | Min relative volume                       |    0.2  |
-| `VOLUME_THRESHOLD_HIGH` | Max relative volume                       |      2  |
-| `VOLUME_LOOKBACK`       | Candles used to average volume            |     50  |
-| `WRI_THRESHOLD`         | Wick Ratio Index (volatility entry filter)|    0.2  |
-| `STDV`                  | BB standard deviation for WRI             |   1.25  |
-| `SMAPERIOD`             | SMA period for BB/WRI calculations        |     50  |
-| `BREAKOUT_BARS`         | Lookback bars for breakout highs          |     50  |
-| `USE_TREND`             | Enable trend Algo (Can take time to enter)|  false  |
 
----
+| Setting                  | Purpose                                                 | Default |
+|--------------------------|--------------------------------------------------------|--------:|
+| Low Volume Threshold     | Min relative volume                                    |    0.2  |
+| High Volume Threshold    | Max relative volume                                    |      2  |
+| Volume Lookback Period   | Candles used to average volume                         |     50  |
+| Wick Ratio Index Threshold | Wick Ratio Index (volatility entry filter)            |    0.2  |
+| Bollinger Bands STD      | BB standard deviation for WRI                          |   1.25  |
+| SMA Period               | SMA period for BB/WRI calculations                     |     50  |
+| Breakout Lookback Bars   | Lookback bars for breakout highs                       |     50  |
+| Breakout RSI Level       | Allows to configure the BreakOut Entry Value of RSI    |     70  |
+| Breakout buffer          | Allows to configure the BreakOut buffer entry Value    |    0.5  |
+| Enable Trend Guard Shield| Enable trend Algo (Can take time to enter)             |  false  |
 
-### 💸 DCA Scaling Logic
-
-| Setting                 | Description                                                  | Default |
-|-------------------------|--------------------------------------------------------------|--------:|
-| `FORCE_DCA_ALWAYS_ON`   | Ignore conditions and force DCA on every drop                |  false  |
-| `DCA_PERCENT_DROP`      | Drop (%) required to DCA from last buy                       |      1  |
-| `DCA_ZONE_THRESHOLD`    | % spacing between DCA buys in same zone                      |    0.5  |
-| `MAX_DCA_TRADES`        | Max DCA buys per zone                                       |      2  |
-| `DCA_AGGRESSIVE_RANGE`  | Extra scaling for aggressive DCA (% drop)                    |      3  |
-| `FREEZE_BUYDOWN`        | Freeze DCA until price falls this % from last partial sell   |    0.5  |
 
 ---
 
 ### 📈 Profit & Trailing Controls
 
-| Setting                  | Description                                             | Default |
-|--------------------------|---------------------------------------------------------|--------:|
-| `MIN_PROFIT`             | Minimum profit (%) to allow a sell                      |   0.7   |
-| `GAIN`                   | Target ROE (%) to enable trailing or sell               |   1.5   |
-| `AGGRESSIVE_EXIT`        | Require one red HA candle to exit                       |  false  |
-| `PARTIALS`               | Enable partial sell before full exit                    |   true  |
-| `PARTIAL_SELL_LEGACY`    | Use legacy fast partial sell mode                       |   true  |
-| `TRAILING_PERCENT`       | Static fallback trailing %                              |   0.5   |
-| `MIN_TRAIL_PERCENT`      | Minimum dynamic trail %                                 |   0.3   |
-| `MAX_TRAIL_PERCENT`      | Maximum dynamic trail %                                 |     2   |
-| `TRAILING_TIGHT_PERCENT` | Minimal trailing % for high-volatility market           |   0.1   |
-| `USE_ELASTIC_TRAILING`   | Use volatility to flex trailing stop distance           |   true  |
+| Setting                         | Description                                         | Default |
+|----------------------------------|-----------------------------------------------------|--------:|
+| Minimum Profit (%) to Sell       | Minimum profit (%) to allow a sell                  |   0.7   |
+| Target ROE (%)                   | Target ROE (%) to enable trailing or sell           |   1.5   |
+| Aggressive Exit                  | Require one red HA candle to exit                   |  false  |
+| Enable Partial Sell              | Enable partial sell before full exit                |   true  |
+| Use Legacy Fast Partial Sell     | Use legacy fast partial sell mode                   |   true  |
+| Static Trailing %                | Static fallback trailing %                          |   0.5   |
+| Min Dynamic Trail (%)            | Minimum dynamic trail %                             |   0.3   |
+| Max Dynamic Trail (%)            | Maximum dynamic trail %                             |     2   |
+| Minimal Trailing (%)             | Minimal trailing % for high-volatility market       |   0.1   |
+| Enable Elastic Trailing          | Use volatility to flex trailing stop distance       |   true  |
 
 ---
 
 ### 🛡️ Risk & Protections
 
-| Setting                   | Description                                    | Default |
-|---------------------------|------------------------------------------------|--------:|
-| `SMART_CAPITAL`           | Enable hard-stop capital management            |  false  |
-| `SMART_CAPITAL_THRESHOLD` | Capital % usage to trigger hard-stop           |     90  |
-| `HARD_REDUCTION`          | % of bag to sell when hard-stop triggers       |     20  |
+| Setting                        | Description                                     | Default |
+|---------------------------------|-------------------------------------------------|--------:|
+| Enable Hard-Stop Capital Guard  | Enable hard-stop capital management             |  false  |
+| Usage Threshold (%)             | Capital % usage to trigger hard-stop            |     90  |
+| Hard Reduction (%)              | % of bag to sell when hard-stop triggers        |     20  |
 
 ---
 
 ### ⚙️ Technical Behavior
 
-| Setting               | Description                                  | Default |
-|-----------------------|----------------------------------------------|--------:|
-| `ENABLE_LOGGING`      | Enable console logs                          |   true  |
-| `DCA_HEAL_ENABLED`    | Heal a bag from another strategy             |  false  |
-| `DCA_HEAL_TIMEOUT_HRS`| Hours before auto-healing the bag            |     24  |
+| Setting                     | Description                                  | Default |
+|-----------------------------|----------------------------------------------|--------:|
+| Enable Console Logging      | Enable console logs                          |   true  |
+| Heal a Bag from Another Strat| Heal a bag from another strategy             |  false  |
+| Heal Timeout (Hours)        | Hours before auto-healing the bag            |     24  |
 
+---
 
 ## 🔹 4. Visuals & Chart Annotations
 
