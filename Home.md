@@ -88,6 +88,19 @@ Experimental: Use **Heal a bag from another strategy** and **Heal Time out - Set
 
 ---
 
+## What’s New in RC 2.9.4
+
+⚡ **Breakout RSI Level & Buffer**  
+Fine-tune your breakout entries with the new **RSI Breakout Level** and **Breakout Buffer** options. Control exactly when breakout buys trigger, filtering out noise and chasing only the strongest momentum moves.
+
+🛡️ **Self-Healing Bag State**  
+Never get stuck after a restart or migration—Wick_Magic now auto-recovers internal bag state and DCA info for seamless hands-off trading.
+
+🔄 **Dynamic Trailing Reset**  
+Trailing stops are now even smarter: if price dumps fast, the trailing base is reset to keep your protection close to price action, locking in more profits during wild swings.
+
+---
+
 **All these features are available and configurable from the GUI as of this release.**
 
 ---
