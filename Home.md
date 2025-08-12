@@ -101,7 +101,7 @@ Trailing stops are now even smarter: if price dumps fast, the trailing base is r
 
 ---
 
-## What’s New in RC 2.9.6
+### What’s New in RC 2.9.6
 
 📈 **Base ROC (Annualized) — Apples-to-apples performance**  
 A new sidebar metric that displays your **annualized return on capital employed**, computed as **CAGR** from realized P&L and the actual capital put to work.  
