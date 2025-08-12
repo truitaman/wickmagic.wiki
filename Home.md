@@ -88,7 +88,7 @@ Experimental: Use **Heal a bag from another strategy** and **Heal Time out - Set
 
 ---
 
-## What’s New in RC 2.9.4
+### What’s New in RC 2.9.4
 
 ⚡ **Breakout RSI Level & Buffer**  
 Fine-tune your breakout entries with the new **RSI Breakout Level** and **Breakout Buffer** options. Control exactly when breakout buys trigger, filtering out noise and chasing only the strongest momentum moves.
@@ -100,6 +100,18 @@ Never get stuck after a restart or migration—Wick_Magic now auto-recovers inte
 Trailing stops are now even smarter: if price dumps fast, the trailing base is reset to keep your protection close to price action, locking in more profits during wild swings.
 
 ---
+
+## What’s New in RC 2.9.6
+
+📈 **Base ROC (Annualized) — Apples-to-apples performance**  
+A new sidebar metric that displays your **annualized return on capital employed**, computed as **CAGR** from realized P&L and the actual capital put to work.  
+
+**Why it matters:** fair comparison across pairs and setups, independent of position size.  
+
+**How it works (brief):**  
+`CAGR = ((1 + Net P&L / Normalized Capital)^(365 / Days) - 1) × 100`  
+
+*Notes:* formatted with 2–4 decimals; values can be volatile on short samples (<30 days).
 
 **All these features are available and configurable from the GUI as of this release.**
 
