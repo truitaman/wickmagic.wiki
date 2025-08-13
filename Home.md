@@ -512,5 +512,5 @@ Over **40 live metrics** are now visible in the sidebar, from capital usage and 
 ## 🛍️ Get the Strategy
 
 > 🛒 **[Purchase the strategy soon**  
-> 🛠️ _To run this strategy, you need a valid Gunbot license._  
-> 🔑 **Grab Gunbot at [gunbot.com](https://gunbot.com) or [gunbot.com/es](https://gunbot.com/es)**
+> 🛠️ _To run this strategy, you need a valid Gunbot Defi license._  
+> 🔑 **Grab Gunbot at [gunbot.com/es](https://gunbot.com/es)**
