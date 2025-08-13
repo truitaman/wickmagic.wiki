@@ -121,7 +121,6 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 1. Set your preferred settings via GUI.
 2. Run in Simulator or live mode.
-3. In progress.
 
 > ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures (soon).
 
