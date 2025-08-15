@@ -515,5 +515,5 @@ Over **40 live metrics** are now visible in the sidebar, from capital usage and 
 > 🛠 *To run this strategy, you need a valid Gunbot Defi license.*  
 > Upgrade to Defi from Standard License – $190 → 🛒 [Purchase here](https://checkout.gunbot.com/crazymop/promoStandardToDefi)  
 > Upgrade to Defi from Pro License – $100 → 🛒 [Purchase here](https://checkout.gunbot.com/crazymop/promoProToDefi)  
-> 🔑 Grab Gunbot at [gunbot.com/es](https://www.gunbot.com/es)
+> 🔑 Grab Gunbot Defi at [gunbot.com](https://checkout.gunbot.com/crazymop/ultimate)
 
