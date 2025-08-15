@@ -511,6 +511,6 @@ Over **40 live metrics** are now visible in the sidebar, from capital usage and 
 
 ## 🛍️ Get the Strategy
 
-> 🛒 **[Purchase the strategy soon**  
+> 🛒 **[Purchase the strategy]**(https://www.gunbot.com/devcommunity/wickmagic)
 > 🛠️ _To run this strategy, you need a valid Gunbot Defi license._  
 > 🔑 **Grab Gunbot at [gunbot.com/es](https://gunbot.com/es)**
