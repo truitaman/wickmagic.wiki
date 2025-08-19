@@ -227,6 +227,9 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Breakout RSI Level       | Allows to configure the BreakOut Entry Value of RSI    |     70  |
 | Breakout buffer          | Allows to configure the BreakOut buffer entry Value    |    0.5  |
 | Enable Trend Guard Shield| Enable trend Algo (Can take time to enter)             |  false  |
+| **Use Bollinger Breakout**     | Optional OR-trigger using HIGH Bollinger Band + BreakOut Buffer**. Rest of confirmations must be true filters |   true  |
+| **BB Breakout: Close Confirm** | If ON, requires the **previous close** above the BB threshold; OFF allows intrabar touch        |  false  |
+| **Breakout Cooldown**          | Candles to wait after a breakout buy before another breakout can trigger                         |     15  |
 
 
 ---
