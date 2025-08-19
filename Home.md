@@ -117,6 +117,14 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ---
 
+### What’s New in RC 2.9.7
+
+- **Use Bollinger Breakout** — optional OR trigger using the previous candle’s Upper Bollinger Band scaled by your **Breakout Buffer (%)**.
+- **BB Breakout: Close Confirm** — when enabled, the previous candle must **close ≥ UpperBB_prev × (1 + Breakout Buffer %)**; when disabled, an intrabar touch is enough.
+- **Breakout Cooldown (candles)** — minimum number of candles to wait after any breakout buy before allowing another breakout.
+
+---
+
 ## 🔹 2. Installation Guide
 
 1. Set your preferred settings via GUI.
