@@ -125,6 +125,32 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ---
 
+### What’s New in RC 2.9.8
+
+- **SuperTrend-based trend guard** — new long-TF trend Algo filter using SuperTrend Period and SuperTrend Multiplier, plus Trend Debug Logs.
+
+- **Configurator Engine (v4)** — on first run, it auto-injects missing overrides in case they're missing, and stamps and cross-checks your config validity.
+
+---
+
+### What’s New in RC 2.9.9 — Patch E
+
+- **Capital usage guard for breakout** — breakout pathways now respect the same capital cap logic used for DCA.
+
+- **Manual pair selection** — a Pair name field allows operation when the exchange cannot provide pair lists.
+
+- **Quick trailing for fast markets** — a tighter fallback trail engages when normal trailing loses the move.
+
+What’s New in RC 2.9.9 — Patch F
+
+- **Refined breakout re-entry** — time-based cooldown derived from PERIOD, same-candle guard, near break-even guard, and a minimum-range requirement to avoid tight-range chops.
+
+- **Capital cap mirrored on breakout re-entry** — exposure checks match DCA capital check before any order.
+
+- **Re-entry honors global guards** — consistently respects Buy Enabled and Fear & Greed Index conditions.
+
+- **Configurator Engine v4 rollout** — broader default coverage with silent no-op when already up to date.
+
 ## 🔹 2. Installation Guide
 
 1. Set your preferred settings via GUI.
