@@ -260,8 +260,8 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Wick Ratio Index Threshold   | Wick Ratio Index (volatility entry filter)                                |    0.2  |
 | Bollinger Bands STD          | BB standard deviation for WRI                                             |   1.25  |
 | SMA Period                   | SMA period for BB/WRI calculations                                        |     50  |
-| Breakout Lookback Bars       | Lookback bars for breakout highs                                          |     50  |
-| Breakout RSI Level           | Allows to configure the BreakOut Entry Value of RSI                       |     70  |
+| Breakout Lookback Bars       | Lookback bars for breakout highs                                          |     75  |
+| Breakout RSI Level           | Allows to configure the BreakOut Entry Value of RSI                       |     80  |
 | Breakout buffer              | Allows to configure the BreakOut buffer entry Value                       |    0.5  |
 | Enable Trend Guard Shield    | Enable trend Algo (Can take time to enter)                                |  false  |
 | **Use Bollinger Breakout**   | Optional OR-trigger using HIGH Bollinger Band + BreakOut Buffer. Rest of confirmations must be true |   true  |
@@ -271,7 +271,6 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | SuperTrend Period            | ATR period used by the SuperTrend engine                                  |     10  |
 | SuperTrend Multiplier        | ATR multiplier used by the SuperTrend engine                               |      3  |
 | Trend Debug Logs             | Extra debug output for the trend engine                                   |  false  |
-| Breakout BE Near (%)         | Blocks breakout re-entry when price is within X% below break-even         |    0.5  |
 | Breakout Min Range (%)       | Requires at least this high–low range before allowing a breakout re-entry |    0.0  |
 
 
