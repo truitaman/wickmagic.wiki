@@ -149,7 +149,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 - **Refined breakout re-entry** — time-based cooldown derived from PERIOD, same-candle guard, near break-even guard, and a minimum-range requirement to avoid tight-range chops.
 
-- **Capital cap mirrored on breakout re-entry** — exposure checks match DCA capital check before any order.
+- **Capital control mirrored on breakout re-entry** — checks match DCA capital check before placing an order.
 
 - **Re-entry honors global guards** — consistently respects Buy Enabled and Fear & Greed Index conditions.
 
