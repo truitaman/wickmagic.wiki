@@ -282,7 +282,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | FGI Minimum Buy          | Block new **entries** when FGI is below this level                     | 40     |
 | FGI Tight Sell           | Use tighter trailing/exits when FGI is at or above this level          | 80     |
 | FGI Cache (minutes)      | Cache the last FGI value to reduce lookups                             | 15     |
-| FGI Strict Mode          | If enabled, block **all** buys (including DCA) when FGI < minimum
+| FGI Strict Mode          | If enabled, block **all** buys (including DCA) when FGI < minimum      | false  |
 
 ---
 
