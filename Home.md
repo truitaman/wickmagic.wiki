@@ -274,11 +274,11 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Breakout Min Range (%)       | Requires at least this high–low range before allowing a breakout re-entry |    0.0  |
 
 
-### Fear & Greed Index (global guard)
+### Fear & Greed Index
 
 | Setting                  | Description                                                            | Default |
 |--------------------------|------------------------------------------------------------------------|--------:|
-| Enable Fear & Greed Index| Use FGI as a global buy guard and enable tighter sell behavior when high | false |
+| Enable Fear & Greed Index| Use famous Fear & Greeed indicator as a global shield and enable tighter sell behavior when high | false |
 | FGI Minimum Buy          | Block new **entries** when FGI is below this level                     | 40     |
 | FGI Tight Sell           | Use tighter trailing/exits when FGI is at or above this level          | 80     |
 | FGI Cache (minutes)      | Cache the last FGI value to reduce lookups                             | 15     |
