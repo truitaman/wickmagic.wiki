@@ -131,6 +131,8 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 - **Configurator Engine (v4)** — on first run, it auto-injects missing overrides in case they're missing, and stamps and cross-checks your config validity.
 
+- **Revamped the code for entries** - Now they're faster than ever.
+
 ---
 
 ### What’s New in RC 2.9.9 — Patch E
@@ -204,6 +206,14 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ### 📦 Essential Parameters
 
+### Essential Parameters — It will only shown if the exchange can´t return directly the pairs
+
+| Setting    | Description                                                      | Default  |
+|-----------|------------------------------------------------------------------|---------:|
+| Pair name | Manual pair entry for exchanges that don’t expose pair lists     | USDT-BTC |
+
+---
+
 | Setting                     | Description                                                | Default |
 |-----------------------------|------------------------------------------------------------|--------:|
 | Total Capital               | Total capital used to calculate exposure and DCA scaling   |   1000  |
@@ -259,6 +269,17 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | **BB Breakout: Close Confirm** | If ON, requires the **previous close** above the BB threshold; OFF allows intrabar touch        |  false  |
 | **Breakout Cooldown**          | Candles to wait after a breakout buy before another breakout can trigger                         |     15  |
 
+---
+
+### Fear & Greed Index (global guard)
+
+| Setting                  | Description                                                            | Default |
+|--------------------------|------------------------------------------------------------------------|--------:|
+| Enable Fear & Greed Index| Use FGI as a global buy guard and enable tighter sell behavior when high | false |
+| FGI Minimum Buy          | Block new **entries** when FGI is below this level                     | 40     |
+| FGI Tight Sell           | Use tighter trailing/exits when FGI is at or above this level          | 80     |
+| FGI Cache (minutes)      | Cache the last FGI value to reduce lookups                             | 15     |
+| FGI Strict Mode          | If enabled, block **all** buys (including DCA) when FGI < minimum
 
 ---
 
