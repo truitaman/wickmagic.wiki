@@ -143,7 +143,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ---
 
-###What’s New in RC 2.9.9 — Patch F
+### What’s New in RC 2.9.9 — Patch F
 
 - **Refined breakout re-entry** — time-based cooldown derived from PERIOD, same-candle guard, near break-even guard, and a minimum-range requirement to avoid tight-range chops.
 
