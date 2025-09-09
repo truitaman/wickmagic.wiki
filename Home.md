@@ -252,24 +252,28 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ### 📊 Volume & Trend Filters
 
+| Setting                      | Purpose                                                                  | Default |
+|------------------------------|--------------------------------------------------------------------------|--------:|
+| Low Volume Threshold         | Min relative volume                                                       |    0.2  |
+| High Volume Threshold        | Max relative volume                                                       |      2  |
+| Volume Lookback Period       | Candles used to average volume                                            |     50  |
+| Wick Ratio Index Threshold   | Wick Ratio Index (volatility entry filter)                                |    0.2  |
+| Bollinger Bands STD          | BB standard deviation for WRI                                             |   1.25  |
+| SMA Period                   | SMA period for BB/WRI calculations                                        |     50  |
+| Breakout Lookback Bars       | Lookback bars for breakout highs                                          |     50  |
+| Breakout RSI Level           | Allows to configure the BreakOut Entry Value of RSI                       |     70  |
+| Breakout buffer              | Allows to configure the BreakOut buffer entry Value                       |    0.5  |
+| Enable Trend Guard Shield    | Enable trend Algo (Can take time to enter)                                |  false  |
+| **Use Bollinger Breakout**   | Optional OR-trigger using HIGH Bollinger Band + BreakOut Buffer. Rest of confirmations must be true |   true  |
+| **BB Breakout: Close Confirm** | If ON, requires the **previous close** above the BB threshold; OFF allows intrabar touch |  false  |
+| **Breakout Cooldown**        | Candles to wait after a breakout buy before another breakout can trigger  |     15  |
+| Trend Engine                 | Trend calculator (e.g., `supertrend`)                                     | supertrend |
+| SuperTrend Period            | ATR period used by the SuperTrend engine                                  |     10  |
+| SuperTrend Multiplier        | ATR multiplier used by the SuperTrend engine                               |      3  |
+| Trend Debug Logs             | Extra debug output for the trend engine                                   |  false  |
+| Breakout BE Near (%)         | Blocks breakout re-entry when price is within X% below break-even         |    0.5  |
+| Breakout Min Range (%)       | Requires at least this high–low range before allowing a breakout re-entry |    0.0  |
 
-| Setting                  | Purpose                                                 | Default |
-|--------------------------|--------------------------------------------------------|--------:|
-| Low Volume Threshold     | Min relative volume                                    |    0.2  |
-| High Volume Threshold    | Max relative volume                                    |      2  |
-| Volume Lookback Period   | Candles used to average volume                         |     50  |
-| Wick Ratio Index Threshold | Wick Ratio Index (volatility entry filter)            |    0.2  |
-| Bollinger Bands STD      | BB standard deviation for WRI                          |   1.25  |
-| SMA Period               | SMA period for BB/WRI calculations                     |     50  |
-| Breakout Lookback Bars   | Lookback bars for breakout highs                       |     50  |
-| Breakout RSI Level       | Allows to configure the BreakOut Entry Value of RSI    |     70  |
-| Breakout buffer          | Allows to configure the BreakOut buffer entry Value    |    0.5  |
-| Enable Trend Guard Shield| Enable trend Algo (Can take time to enter)             |  false  |
-| **Use Bollinger Breakout**     | Optional OR-trigger using HIGH Bollinger Band + BreakOut Buffer**. Rest of confirmations must be true |   true  |
-| **BB Breakout: Close Confirm** | If ON, requires the **previous close** above the BB threshold; OFF allows intrabar touch        |  false  |
-| **Breakout Cooldown**          | Candles to wait after a breakout buy before another breakout can trigger                         |     15  |
-
----
 
 ### Fear & Greed Index (global guard)
 
@@ -332,47 +336,60 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ## 🔹 5. Visuals & Notifications
 
-The sidebar shows live stats and context so you can quickly evaluate the market state, your position, and what the strategy is doing.
+The Overview panel shows live stats and context so you can quickly evaluate the market state, your position, and what the strategy is doing.
 
-| Label                      | Description                                                                 |
-|----------------------------|-----------------------------------------------------------------------------|
-| **Pair**                   | The current trading pair (e.g., USDT - BTC)                                 |
-| **ROE**                    | Current return on equity (% gain/loss over break-even)                      |
-| **Unit cost**              | Your average entry price (break-even)                                       |
-| **Bag value**              | Value of your current holdings (if any)                                     |
-| **Wick Magic RC2.9.3**     | Strategy version running                                                    |
-| **HA Entry Active**        | Indicates if Heikin Ashi entries are enabled                                |
-| **Breakout Entry Active**  | Shows if breakout logic is allowed                                          |
-| **WRI Threshold**          | Sensitivity threshold for Wick Ratio Index (used in volatility logic)       |
-| **TotalCapital**           | Total capital set in strategy (used to calculate usage %)                   |
-| **Used Capital**           | Sum of all active buy orders in USDT                                        |
-| **Capital Used (%)**       | Capital usage as a percentage of Total Capital                              |
-| **Drop Since Last Buy**    | Price drop percentage from the last buy                                     |
-| **DCA Ready**              | If true, DCA is allowed right now based on DCA algo                         |
-| **Heikin Color**           | Current Heikin Ashi candle color (`green` = bullish)                        |
-| **Base available**         | Free quote balance available to spend                                       |
-| **Quote in Wallet**        | Current asset holdings (in base currency)                                   |
-| **Bullish WRI / Bearish WRI** | Wick Ratio Index readings for bullish or bearish setups                  |
-| **Current Volume**         | Current candle volume                                                       |
-| **Average Volume**         | Average volume over lookback period                                         |
-| **WRI Rank**               | Relative Wick Ratio Index over price range                                  |
-| **Dca in Range%**          | Count of buys that are within the defined DCA zone (e.g., 1 of 3 max DCA)   |
-| **DCA Drop (%)**           | Real-time price drop from last buy                                          |
-| **Aggressive DCA Range**   | Additional DCA trigger range under aggressive mode                          |
-| **Buy Cooloff**            | Status of buy cooldown (prevents repeated buys in the same candle)          |
-| **Last Buy Price**         | The price at which the last buy was executed                                |
-| **Days Trading**           | Number of days since the first order in this trading session                |
-| **Total Volume**           | Total USDT volume involved in trades for this session                       |
-| **Realized P&L**           | Net profit from completed trades                                            |
-| **Unrealized P&L**         | Floating P&L on current bag (not yet sold)                                  |
-| **Target Exit**            | Calculated price to meet `GAIN` % above break-even                          |
-| **Trailing Active**        | Shows if trailing stop is currently active                                  |
-| **Trailing Stop**          | Current trailing stop price (if any)                                        |
-| **% Dynamic Trailing**     | Trailing distance                                                           |
-| **Mode**                   | Strategy state: BUY or SELL                                                 |
-| **Elastic Trailing**       | If enabled, trailing adapts to the volatility of the market                     |
-| **Trend Level**            | Market strength weak / moderate / strong                                    |
-| **Partial SELL Active**    | Shows if a partial sell is currently active or being monitored              |
+| Label                         | Description                                                                 |
+|-------------------------------|-----------------------------------------------------------------------------|
+| **Pair**                      | The current trading pair (e.g., USDT - BTC)                                 |
+| **Wick Magic R.C.2.9.9**      | Strategy version currently running                                          |
+| **Mode**                      | Strategy state: BUY or SELL                                                 |
+| **Heikin Color**              | Current Heikin Ashi candle color (`green` = bullish)                        |
+| **HA Entry Active**           | Indicates if Heikin Ashi entries are enabled                                |
+| **Breakout Entry Active**     | Shows if breakout logic is allowed                                          |
+| **Pullback Entry**            | Pullback entry flag and mode (Trend / No Trend / Off)                       |
+| **Trend Guard**               | Trend shield status (ON/OFF)                                                |
+| **Trend Status**              | Decision from trend guard: **ALLOW BUY** or **BLOCK BUY**                   |
+| **Trend Mode**                | Trend engine in use (e.g., `supertrend`)                                    |
+| **Trend Level**               | Market strength: weak / moderate / strong                                   |
+| **ST Dir (long)**             | SuperTrend direction on the long window: **Up** or **Down**                 |
+| **ST Line (long)**            | SuperTrend line value on the long window                                    |
+| **SMA200 (long)**             | SMA200 value on the long window                                             |
+| **Fear & Greed**              | Market sentiment with value, band, and trend arrow                          |
+| **FGI Buy Guard**             | Whether new **entries** are allowed under the configured FGI threshold      |
+| **FGI Entry Guard**           | Whether **re-entries** are allowed while a bag exists under FGI rules       |
+| **FGI DCA Guard**             | Whether **DCA** is allowed under FGI rules                                  |
+| **WRI Threshold**             | Sensitivity threshold for Wick Ratio Index (used in volatility logic)       |
+| **Bullish WRI / Bearish WRI** | Wick Ratio Index readings for bullish or bearish setups                     |
+| **Current Volume**            | Current candle volume                                                       |
+| **Average Volume**            | Average volume over lookback period                                         |
+| **WRI Rank**                  | Relative Wick Ratio Index over price range                                  |
+| **TotalCapital**              | Total capital set in strategy (used to calculate usage %)                   |
+| **Used Capital**              | Sum of all active buy orders in USDT                                        |
+| **Capital Used (%)**          | Capital usage as a percentage of Total Capital                              |
+| **Base available**            | Free quote balance available to spend                                       |
+| **Quote in Wallet**           | Current asset holdings (in base currency)                                   |
+| **Last Buy Price**            | The price at which the last buy was executed                                |
+| **Drop Since Last Buy**       | Price drop percentage from the last buy                                     |
+| **DCA Drop (%)**              | Real-time price drop from last buy                                          |
+| **Dca in Range%**             | Count of buys within the defined DCA zone (e.g., 1 of 3 max DCA)            |
+| **DCA Ready**                 | If true, DCA is allowed right now based on DCA algo                         |
+| **Aggressive DCA Range**      | Additional DCA trigger range under aggressive mode                          |
+| **Buy Cooloff**               | Status of buy cooldown (prevents repeated buys in the same candle)          |
+| **Bag value**                 | Value of your current holdings (if any)                                     |
+| **Unit cost**                 | Your average entry price (break-even)                                       |
+| **ROE**                       | Current return on equity (% gain/loss over break-even)                      |
+| **Target Exit**               | Calculated price to meet `GAIN` % above break-even                          |
+| **Trailing Active**           | Shows if trailing stop is currently active                                  |
+| **Trailing Stop**             | Current trailing stop price (if any)                                        |
+| **% Dynamic Trailing**        | Trailing distance                                                           |
+| **Elastic Trailing**          | If enabled, trailing adapts to market volatility                            |
+| **Realized P&L**              | Net profit from completed trades                                            |
+| **Unrealized P&L**            | Floating P&L on current bag (not yet sold)                                  |
+| **Total Volume**              | Total USDT volume involved in trades for this session                       |
+| **Days Trading**              | Number of days since the first order in this trading session                |
+| **Partial SELL Active**       | Shows if a partial sell is currently active or being monitored              |
+| **ROC (annualized)**          | Annualized return on capital employed (CAGR-style, realized P&L only)       |
+| **Smart Capital**             | Smart Capital status and context                                            |
 
 It also logs each major decision (entry, sell, DCA) in the console and sends GUI notifications.
 
