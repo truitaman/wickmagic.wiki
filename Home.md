@@ -55,9 +55,9 @@ Option to require two consecutive green Heikin Ashi candles for entries, via **U
 🟠 **Enable Elastic Trailing**  
 Enable **Enable Elastic Trailing** to make trailing stops dynamic and volatility-reactive.
 
-🧰 **Enable Hard Stop / Usage Threshold (%) / Hard Reduction (%)**  
+🧰 **Smart Capital Management / Usage Threshold (%) / Hard Reduction (%)**  
 Enhanced capital management with  
-- **Enable Hard Stop**  
+- **Enable Hard Stop **  
 - **Usage Threshold (%)**  
 - **Hard Reduction (%)**
 
