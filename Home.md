@@ -417,10 +417,23 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ---
 
+### 🧠 FGI Mimix Logic (Summary)
+
+- Does **not** block buys.  
+- Automatically scales your position size.  
+- Works with:  
+  - Breakouts  
+  - HA entries  
+  - Pullbacks  
+  - DCA  
+  - Partial sells (when Same Quote Ratio is ON)  
+
+Combines perfectly with **Same Quote Ratio for Sells** for continuous proportional exposure.
+
 ### 🟦 FGI Mimix Scaling Table
 
 When **Use FGI Mimix Profile** is enabled, Wick Magic adjusts your  
-**TRADING_LIMIT dynamically** based on the Fear & Greed Index:
+**trades amounts dynamically** based on the Fear & Greed Index:
 
 | FGI Band         | Description        | TL Multiplier | Behaviour |
 |------------------|--------------------|--------------:|-----------|
