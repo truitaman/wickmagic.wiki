@@ -169,8 +169,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 - Same Quote Ratio for Sells
 - Capital tracking engine overhaul
-- Love-This-ShizCoin fix
-- Limit Orders + Partial Sell fix
+- Love This ShizCoin allowed above Unit Cost
 - Cleaner position metrics everywhere
 
 ---
