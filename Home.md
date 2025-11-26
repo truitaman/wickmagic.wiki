@@ -163,6 +163,8 @@ A new sidebar metric that displays your **annualized return on capital employed*
 - FGI-aware exits
 - Inverse Mode: Accumulate ShizCoin
 
+---
+
 ### RC 2.9.9 – Patch O
 
 - Same Quote Ratio for Sells
@@ -171,6 +173,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 - Limit Orders + Partial Sell fix
 - Cleaner position metrics everywhere
 
+---
 
 ## 🔹 2. Installation Guide
 
