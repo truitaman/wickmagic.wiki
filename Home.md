@@ -341,6 +341,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Enable Console Logging      | Enable console logs                          |   true  |
 | Heal a Bag from Another Strat| Heal a bag from another strategy             |  false  |
 | Heal Timeout (Hours)        | Hours before auto-healing the bag            |     24  |
+| Love this ShizCoin          | Disables full-sell logic and allows continuous trading |    false  | 
 
 ---
 
