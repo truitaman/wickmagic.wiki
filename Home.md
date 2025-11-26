@@ -417,6 +417,31 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ---
 
+### 🟦 FGI Mimix Scaling Table
+
+When **USE_FGI_MIMIX** is enabled, Wick Magic adjusts your  
+**TRADING_LIMIT dynamically** based on the Fear & Greed Index:
+
+| FGI Band         | Description        | TL Multiplier | Behaviour |
+|------------------|--------------------|--------------:|-----------|
+| 0–24             | Extreme Fear       | **×1.60**     | Aggressive accumulation; largest position size |
+| 25–44            | Fear               | **×1.20**     | Slightly increased accumulation |
+| 45–55            | Neutral            | **×1.00**     | Normal trading limit |
+| 56–74            | Greed              | **×0.80**     | Reduced position size to limit exposure |
+| 75–100           | Extreme Greed      | **×0.50**     | Minimal position size; safest mode |
+
+This mode **does not block buys**.  
+It only **scales how much you invest per entry**.
+
+The purpose:
+
+- Buy **bigger** when the market is fearful  
+- Buy **smaller** when the market is euphoric  
+- Keep exposure aligned with sentiment cycles  
+- Improve long-term cost basis during bear phases  
+
+---
+
 ## 🔹 6. Example Behaviors
 
 - **Enters** after HA turns green + RSI > 31 + volume confirms  
