@@ -155,6 +155,23 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 - **Configurator Engine v4 rollout** — broader default coverage with silent no-op when already up to date.
 
+---
+
+### RC 2.9.9 – Patch N
+
+- FGI Mimix Profile (scales TL, does not block)
+- FGI-aware exits
+- Inverse Mode: Accumulate ShizCoin
+
+### RC 2.9.9 – Patch O
+
+- Same Quote Ratio for Sells
+- Capital tracking engine overhaul
+- Love-This-ShizCoin fix
+- Limit Orders + Partial Sell fix
+- Cleaner position metrics everywhere
+
+
 ## 🔹 2. Installation Guide
 
 1. Set your preferred settings via GUI.
