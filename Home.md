@@ -342,6 +342,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Heal a Bag from Another Strat| Heal a bag from another strategy             |  false  |
 | Heal Timeout (Hours)        | Hours before auto-healing the bag            |     24  |
 | Love this ShizCoin          | Disables full-sell logic and allows continuous trading |    false  | 
+| Enable Limit Orders         | Limit orders with smart placement in the Orderbook |    false  |
 
 ---
 
