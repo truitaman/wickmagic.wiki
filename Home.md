@@ -417,7 +417,7 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ---
 
-### 🧠 FGI Mimix Logic (Summary)
+### 🧠 FGI Mimix Logic
 
 - Does **not** block buys.  
 - Automatically scales your position size.  
