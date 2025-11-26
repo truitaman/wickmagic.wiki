@@ -157,7 +157,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ---
 
-### RC 2.9.9 – Patch N
+### What’s New in RC 2.9.9 – Patch N
 
 - FGI Mimix Profile (scales TL, does not block)
 - FGI-aware exits
@@ -165,7 +165,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ---
 
-### RC 2.9.9 – Patch O
+### What’s New in RC 2.9.9 – Patch O
 
 - Same Quote Ratio for Sells
 - Capital tracking engine overhaul
@@ -301,8 +301,9 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Enable Fear & Greed Index| Use famous Fear & Greeed indicator as a global shield and enable tighter sell behavior when high | false |
 | FGI Minimum Buy          | Block new **entries** when FGI is below this level                     | 40     |
 | FGI Tight Sell           | Use tighter trailing/exits when FGI is at or above this level          | 80     |
-| FGI Cache (minutes)      | Cache the last FGI value to reduce lookups                             | 15     |
+| FGI Cache (minutes)      | Cache the last FGI value to reduce lookups                             | 1359   |
 | FGI Strict Mode          | If enabled, block **all** buys (including DCA) when FGI < minimum      | false  |
+| FGI Mimix Profile        | Uses the Fear & Greed Index to dynamically scale Trade amounts         | false  |
 
 ---
 
@@ -315,6 +316,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 | Aggressive Exit                  | Require one red HA candle to exit                   |  false  |
 | Enable Partial Sell              | Enable partial sell before full exit                |   true  |
 | Use Legacy Fast Partial Sell     | Use legacy fast partial sell mode                   |   true  |
+| Same Quote Ratio for Sells       | Partiall sells keep the same ratio used for entry   |  false  |
 | Static Trailing %                | Static fallback trailing %                          |   0.5   |
 | Min Dynamic Trail (%)            | Minimum dynamic trail %                             |   0.3   |
 | Max Dynamic Trail (%)            | Maximum dynamic trail %                             |     2   |
