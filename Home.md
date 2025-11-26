@@ -419,7 +419,7 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 ### 🟦 FGI Mimix Scaling Table
 
-When **USE_FGI_MIMIX** is enabled, Wick Magic adjusts your  
+When **Use FGI Mimix Profile** is enabled, Wick Magic adjusts your  
 **TRADING_LIMIT dynamically** based on the Fear & Greed Index:
 
 | FGI Band         | Description        | TL Multiplier | Behaviour |
