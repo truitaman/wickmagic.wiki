@@ -159,7 +159,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 ### What’s New in RC 2.9.9 – Patch N
 
-- FGI Mimix Profile (scales TL, does not block)
+- FGI Mimix Profile (scales TL, does not block entry on Bear market)
 - FGI-aware exits
 - Inverse Mode: Accumulate ShizCoin
 
@@ -297,7 +297,7 @@ A new sidebar metric that displays your **annualized return on capital employed*
 
 | Setting                  | Description                                                            | Default |
 |--------------------------|------------------------------------------------------------------------|--------:|
-| Enable Fear & Greed Index| Use famous Fear & Greeed indicator as a global shield and enable tighter sell behavior when high | false |
+| Enable Fear & Greed Index| Use the famous Fear & Greed indicator as a global shield and enable tighter sell behavior when high | false |
 | FGI Minimum Buy          | Block new **entries** when FGI is below this level                     | 40     |
 | FGI Tight Sell           | Use tighter trailing/exits when FGI is at or above this level          | 80     |
 | FGI Cache (minutes)      | Cache the last FGI value to reduce lookups                             | 1359   |
@@ -432,8 +432,8 @@ It also logs each major decision (entry, sell, DCA) in the console and sends GUI
 
 - Trailing, DCA freeze zones, and partial sells are fully visualized
 - After a partial sell, **the strategy re-evaluates the market for stacking re-entries**, allowing a controlled return into a trade at better prices
-- Set `CAPITAL` to reflect your real exposure limit to avoid over-scaling
-- Best used on trending assets with clean volatility structure
+- Set `CAPITAL` to reflect your absolute exposure limit to avoid over-scaling
+- Best used on trending assets with a clean volatility structure
 
 ---
 
