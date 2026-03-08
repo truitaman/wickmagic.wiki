@@ -252,7 +252,7 @@ If you prefer CoinMarketCap FGI instead of Alternative.me, enable `USE_FGI_CMC` 
 - Trailing is cancelled if the market reverses
 - Visual chart annotations guide trader activity
 ---
-## 🔹 4. Strategy Settings (Custom GUI)
+## 🔹 4. Strategy Settings
 
 > 💡 **Tip:** If you are using a preset, all these parameters are pre-configured. You only need to review this section if you want to understand what each setting does or customize after selecting a preset.
 
