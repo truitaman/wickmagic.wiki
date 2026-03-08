@@ -12,39 +12,54 @@ Wick_Magic combines:
 - 📊 **Visual chart annotations and maniac level logging for debug**  
 It's ideal for traders who want fewer but higher-conviction trades, smoother DCA scaling, and safe, logic-driven exits.
 ## What's New Since v2.9.5
-🧊 **DCA Freeze Threshold (%)**  
+
+🧊 **DCA Freeze Threshold (%)**
 After a partial sell, DCA is frozen until price retraces by the configured **DCA Freeze Threshold (%)** from the last partial sell price.
-🔄 **DCA Trigger Drop (%) Base Reset**  
+
+🔄 **DCA Trigger Drop (%) Base Reset**
 If price falls sharply from the last DCA, the DCA base resets using the latest low, controlled by **DCA Trigger Drop (%)**.
-🏋️ **Candle Period (long)**  
+
+🏋️ **Candle Period (long)**
 Now you can use the **Candle Period (long)** setting to apply a long-timeframe trend filter that blocks buys and DCA in clear downtrends.
-📐 **Min Dynamic Trail (%) / Max Dynamic Trail (%)**  
-The trailing stop uses both **Min Dynamic Trail (%)** and **Max Dynamic Trail (%)** to set a volatility-based range.  
+
+📐 **Min Dynamic Trail (%) / Max Dynamic Trail (%)**
+The trailing stop uses both **Min Dynamic Trail (%)** and **Max Dynamic Trail (%)** to set a volatility-based range.
 Includes **Minimal trailing possible** for high-speed volatility markets.
-💸 **Enable Partial Sell** & **Use Legacy Fast Partial Sell**  
-Improved partial-sell engine:  
-- **Enable Partial Sell** for grouped partials  
-- **Use Legacy Fast Partial Sell** for fast legacy partials  
+
+💸 **Enable Partial Sell** & **Use Legacy Fast Partial Sell**
+Improved partial-sell engine:
+- **Enable Partial Sell** for grouped partials
+- **Use Legacy Fast Partial Sell** for fast legacy partials
+
 Both are user-selectable and provide enhanced drawdown protection.
+
 ---
-🟢 **Allow Breakout After Partial / Really aggressive**  
+
+🟢 **Allow Breakout After Partial / Really aggressive**
 After a partial sell, you can allow stacking breakouts using the **Allow Breakout After Partial / Really aggressive** option.
-🟧 **Enable Aggressive Entry** & **Enable Ultra Aggressive Entry**  
+
+🟧 **Enable Aggressive Entry** & **Enable Ultra Aggressive Entry**
 Choose **Enable Aggressive Entry** or **Enable Ultra Aggressive Entry** for more responsive entry signals, based on stricter or softer market criteria.
-🟩 **Buy Enabled** & **Sell Enabled**  
+
+🟩 **Buy Enabled** & **Sell Enabled**
 New in the GUI: turn on/off all buy and sell orders at any time using **Buy Enabled** and **Sell Enabled**.
-🔄 **Use Heikin Ashi Entry 2 Greens**  
+
+🔄 **Use Heikin Ashi Entry 2 Greens**
 Option to require two consecutive green Heikin Ashi candles for entries, via **Use Heikin Ashi Entry 2 Greens**.
-🟠 **Enable Elastic Trailing**  
+
+🟠 **Enable Elastic Trailing**
 Enable **Enable Elastic Trailing** to make trailing stops dynamic and volatility-reactive.
-🧰 **Smart Capital Management / Usage Threshold (%) / Hard Reduction (%)**  
-Enhanced capital management with  
-- **Enable Hard Stop **  
-- **Usage Threshold (%)**  
+
+🧰 **Smart Capital Management / Usage Threshold (%) / Hard Reduction (%)**
+Enhanced capital management with:
+- **Enable Hard Stop**
+- **Usage Threshold (%)**
 - **Hard Reduction (%)**
-🟦 **Enable Console Logging**  
+
+🟦 **Enable Console Logging**
 Switch on detailed console logs for advanced troubleshooting.
-🟨 **Heal a bag from another strategy / Heal Time out - Set value in Hours**  
+
+🟨 **Heal a bag from another strategy / Heal Time out - Set value in Hours**
 Experimental: Use **Heal a bag from another strategy** and **Heal Time out - Set value in Hours** to recover stuck bags from external sources.
 ---
 ### What's new in RC 2.9.3
@@ -60,21 +75,28 @@ Experimental: Use **Heal a bag from another strategy** and **Heal Time out - Set
   More real-time stats and visual chart notifications for every buy, sell, partial, DCA, trailing and hard stop event.
 ---
 ### What's New in RC 2.9.4
-⚡ **Breakout RSI Level & Buffer**  
+
+⚡ **Breakout RSI Level & Buffer**
 Fine-tune your breakout entries with the new **RSI Breakout Level** and **Breakout Buffer** options. Control exactly when breakout buys trigger, filtering out noise and chasing only the strongest momentum moves.
-🛡️ **Self-Healing Bag State**  
+
+🛡️ **Self-Healing Bag State**
 Never get stuck after a restart or migration—Wick_Magic now auto-recovers internal bag state and DCA info for seamless hands-off trading.
-🔄 **Dynamic Trailing Reset**  
+
+🔄 **Dynamic Trailing Reset**
 Trailing stops are now even smarter: if price dumps fast, the trailing base is reset to keep your protection close to price action, locking in more profits during wild swings.
 ---
 ### What's New in RC 2.9.6
-📈 **Base ROC (Annualized) — Apples-to-apples performance**  
-A new sidebar metric that displays your **annualized return on capital employed**, computed as **CAGR** from realized P&L and the actual capital put to work.  
-**Why it matters:** fair comparison across pairs and setups, independent of position size.  
-**How it works (brief):**  
-`CAGR = ((1 + Net P&L / Normalized Capital)^(365 / Days) - 1) × 100`  
+
+📈 **Base ROC (Annualized) — Apples-to-apples performance**
+A new sidebar metric that displays your **annualized return on capital employed**, computed as **CAGR** from realized P&L and the actual capital put to work.
+
+**Why it matters:** fair comparison across pairs and setups, independent of position size.
+
+**How it works (brief):**
+`CAGR = ((1 + Net P&L / Normalized Capital)^(365 / Days) - 1) × 100`
+
 *Notes:* formatted with 2–4 decimals; values can be volatile on short samples (<30 days).
-**All these features are available and configurable from the GUI as of this release.**
+All these features are available and configurable from the GUI as of this release.
 ---
 ### What's New in RC 2.9.7
 - **Use Bollinger Breakout** — optional OR trigger using the previous candle's Upper Bollinger Band scaled by your **Breakout Buffer (%)**.
@@ -109,21 +131,22 @@ A new sidebar metric that displays your **annualized return on capital employed*
 - Cleaner position metrics everywhere
 ---
 ### What's New in V4 – Stable
-🎯 **Strategy Presets — One click, fully configured**  
+
+🎯 **Strategy Presets — One click, fully configured**
 The biggest usability upgrade yet. Choose a trading personality and go. Six pre-tuned profiles covering every style from 1m scalping to 1h position building. All 96+ parameters are set for you. Just pick a preset, set your Capital and Trading Limit, and start trading.
 
-Available presets: `default`, `wick_scalp`, `fast_momentum`, `trend_sniper`, `swing_hunter`, `position_flow`.  
+Available presets: `default`, `wick_scalp`, `fast_momentum`, `trend_sniper`, `swing_hunter`, `position_flow`.
 See the [Strategy Presets](#-strategy-presets) section below for full details.
 
-🧹 **Full parameter audit**  
+🧹 **Full parameter audit**
 Dead code removed, defaults aligned across all strategy variables. Deprecated keys are auto-cleaned on startup.
 
-📦 **New GUI sections**  
+📦 **New GUI sections**
 - **Preset Configuration** — preset selector with Capital, Trading Limit and Min Volume to Sell grouped together
 - **Limit Orders** — OL Spread, Orderbook Depth, Time To Live exposed in their own section
 - **New configurable params** — Buy Cooldown, Pullback Down/Up Price, RSI Pullback Exit Level, Detailed Trailing, CMC Debug, Dump Log
 
-⚙️ **Configurator Engine v18**  
+⚙️ **Configurator Engine v18**
 Ensuring preset changes propagate immediately without engine overwrites.
 
 ---
