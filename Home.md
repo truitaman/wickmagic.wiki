@@ -500,7 +500,7 @@ This chart shows Wick\_Magic in action on the `USDT-BNB` pair using 5-minute can
 - 🟠 **Orange arrow**: Sell triggered by Partial sell or Elastic trailing after profit is achieved.
 > This demonstrates Wick\_Magic's ability to cut through Pump / Dumps and sideways action and enter only on clear signals — no random noise, no overtrading.
 ---
-## 🧠 What You Learn From This Example
+🧠 What You Learn From This Example
 - Only one trade per signal candle (no duplicate entries)
 - HA + RSI = precise sniper entries
 - Trailing adapts to momentum — exit is dynamic, not fixed
@@ -527,7 +527,7 @@ This example shows Wick\_Magic operating on the `USDT-DOGE` pair using 3-minute 
 - 📉 Partial sells were triggered when older entries had lower unit cost, ensuring **profit-based exit logic**  
 - 🔁 After partial sells, re-entries were evaluated based on trend and entry filters
 ---
-### 🧠 What You Learn from This Example
+ 🧠 What You Learn from This Example
 - Wick\_Magic can operate in volatile pairs like DOGE with grace  
 - DCA spacing respects RSI, WRI, and price movement  
 - Partial sells only happen when there's a lower-priced buy to protect profitability  
@@ -545,7 +545,7 @@ A powerful display of Wick\_Magic precision with **elastic trailing** and smart 
 * 🔁 Elastic trailing adjusted dynamically via ATR, allowing more price room before locking profits
 * 🟥 Red HA close above ROE confirmed the ideal exit point
 ---
-### 🧠 What You Learn From This Example
+ 🧠 What You Learn From This Example
 * Elastic trailing helps secure gains without premature exits
 * HA + RSI + trend confluence enables sniper entries with low noise
 * After a strong move, the strategy protected profits without risking re-entry too early
@@ -559,7 +559,7 @@ A powerful display of Wick\_Magic with always DCA, effective Partial Sell & **el
 * ✅ **Green arrows**: Entry points triggered by Heikin Ashi color shift + Algo confirmation
 * 🟠 **Orange arrows**: Partial Sell targets met, recovering base for next DCA on real downtrends
 ---
-### 🧠 What You Learn From This Example
+ 🧠 What You Learn From This Example
 * Elastic trailing helps secure gains without premature exits
 * HA + RSI + trend confluence enables sniper entries with low noise
 * After a strong move, the strategy protected profits without risking re-entry too early
