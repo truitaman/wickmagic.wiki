@@ -122,8 +122,9 @@ Dead code removed, defaults aligned across all strategy variables. Deprecated ke
 ⚙️ **Configurator Engine v18**
 Ensuring preset changes propagate immediately without engine overwrites.
 ---
-### What's New in v2.9v – Latest
-💰 **Compound Profits for Classic/TA Mode**
+### What's New in v2.9v8 – Latest
+💰 **Compound Profits for Classic/TA Mode** 
+
 The auto-compounding feature that was previously exclusive to the OrderFlow branch is now available for classic TA trading. After each completed full sell, the realized PnL is added to a running offset that adjusts your Trade Size — bigger entries after wins, smaller after losses. A 25% safety floor prevents runaway drawdown. All eight TA entry types (HA, Pullback Technical, Pullback No-Trend, Breakout, Aggressive, Ultra Aggressive, Rebuy Pullback, Rebuy Breakout) use the adjusted size. See the [Compound Profits](#-compound-profits) section below for full details.
 ---
 ## 🔹 2. Installation Guide
