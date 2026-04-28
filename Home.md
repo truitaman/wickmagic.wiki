@@ -108,7 +108,7 @@ All these features are available and configurable from the GUI as of this releas
 - Love This ShizCoin allowed above Unit Cost
 - Cleaner position metrics everywhere
 ---
-### What's New in V4 – Stable
+### What's New in 2.9.v4 – Stable
 🎯 **Strategy Presets — One click, fully configured**
 The biggest usability upgrade yet. Choose a trading personality and go. Six pre-tuned profiles covering every style from 1m scalping to 1h position building. All 96+ parameters are set for you. Just pick a preset, set your Capital and Trading Limit, and start trading.
 Available presets: `default`, `wick_scalp`, `fast_momentum`, `trend_sniper`, `swing_hunter`, `position_flow`.
