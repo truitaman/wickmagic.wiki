@@ -2,7 +2,7 @@
 **Laser-focused entries. Dynamic exits. Logic, not luck.**
 _Trade like a sniper. No noise, just clean logic._
 
-**Current version: v2.9.v33** · This page covers the **Classic TA branch** (`Enable Orderflow Mode` = false). The OrderFlow branch has its own documentation.
+**Current version: v2.9.v33** · This page covers the **Classic TA branch**. The OrderFlow branch has its own documentation.
 ---
 ## 🔹 1. Introduction
 **Wick\_Magic** is a powerful, precision-driven trading strategy custom-built for Gunbot. It avoids noisy indicators and unreliable signals by focusing on real market structure and volatility logic.
