@@ -1,6 +1,8 @@
 # 📘 Wick\_Magic – Sniper Trading Strategy  
 **Laser-focused entries. Dynamic exits. Logic, not luck.**
 _Trade like a sniper. No noise, just clean logic._
+
+**Current version: v2.9.v33** · This page covers the **Classic TA branch** (`Enable Orderflow Mode` = false). The OrderFlow branch has its own documentation.
 ---
 ## 🔹 1. Introduction
 **Wick\_Magic** is a powerful, precision-driven trading strategy custom-built for Gunbot. It avoids noisy indicators and unreliable signals by focusing on real market structure and volatility logic.
@@ -111,7 +113,7 @@ All these features are available and configurable from the GUI as of this releas
 ### What's New in 2.9.v4 – Stable
 🎯 **Strategy Presets — One click, fully configured**
 The biggest usability upgrade yet. Choose a trading personality and go. Six pre-tuned profiles covering every style from 1m scalping to 1h position building. All 96+ parameters are set for you. Just pick a preset, set your Capital and Trading Limit, and start trading.
-Available presets: `default`, `wick_scalp`, `fast_momentum`, `trend_sniper`, `swing_hunter`, `position_flow`.
+Available presets: `default`, `wick_scalp`, `fast_momentum`, `trend_sniper`, `swing_hunter`, `position_flow`. There is also `customized` for full manual control, plus the OrderFlow presets `orderflow_scalp` and `orderflow_institutional` (OrderFlow branch).
 See the [Strategy Presets](#-strategy-presets) section below for full details.
 🧹 **Full parameter audit**
 Dead code removed, defaults aligned across all strategy variables. Deprecated keys are auto-cleaned on startup.
@@ -122,15 +124,31 @@ Dead code removed, defaults aligned across all strategy variables. Deprecated ke
 ⚙️ **Configurator Engine v18**
 Ensuring preset changes propagate immediately without engine overwrites.
 ---
-### What's New in v2.9v8 – Latest
+### What's New in v2.9v8
 💰 **Compound Profits for Classic/TA Mode** 
 
 The auto-compounding feature that was previously exclusive to the OrderFlow branch is now available for classic TA trading. After each completed full sell, the realized PnL is added to a running offset that adjusts your Trade Size — bigger entries after wins, smaller after losses. A 25% safety floor prevents runaway drawdown. All eight TA entry types (HA, Pullback Technical, Pullback No-Trend, Breakout, Aggressive, Ultra Aggressive, Rebuy Pullback, Rebuy Breakout) use the adjusted size. See the [Compound Profits](#-compound-profits) section below for full details.
 ---
+### What's New since v2.9v8 (up to v2.9.v33) – Latest
+🔪 **Kill Position — hard stop loss for the full bag**
+A last-line-of-defence exit, independent of trailing, partials and DCA. Choose **USD** (close when the unrealized loss reaches a dollar amount) or **PERCENT** (close when price falls a % below your unit cost). Off by default. See [Kill Position](#-kill-position) below.
+
+💰 **Compound Profits grows with your capital**
+The compounded profit is no longer added in full to every order. Your Trade Size now grows in proportion to the profit made versus your **Total Capital**, the same on entries and DCA. Existing offsets keep working with the new rule. See [Compound Profits](#-5-compound-profits).
+
+🎛️ **`customized` preset**
+Full manual control: the configurator only fills missing settings and fixes value types, it never overwrites what you set.
+
+🧭 **Fear & Greed in one tab**
+Alternative.me, CoinMarketCap and FGI Mimix now live together in a single **Fear & Greed** tab. Cache and debug settings are handled automatically and no longer shown.
+
+⚙️ **New defaults**
+Trade Size 30, Target ROE 1.2%, DCA Zone Threshold 0.1%, DCA Freeze Threshold 0.2% and Minimal Trailing 0.2%. Presets still apply their own values, as before.
+---
 ## 🔹 2. Installation Guide
 1. Set your preferred settings via GUI or use a **Strategy Preset** (recommended for new users).
 2. Run in Simulator or live mode.
-> ⚠️ **Important**: This is a **spot-only** strategy. It does not support futures (soon).
+> ⚠️ **Important**: This is a **spot-only** strategy. For futures use **Wick Magic Futures** or **Wick Magic Hedge**.
 ---
 ### 🎯 Strategy Presets
 The fastest way to get started. Select a preset from the GUI and all 96+ parameters are configured for your trading style. You only need to set three things: your **Capital**, your **Trading Limit** and the **Min Volume to Sell** for your exchange.
@@ -150,12 +168,17 @@ The fastest way to get started. Select a preset from the GUI and all 96+ paramet
 | **trend_sniper** | 15m | Confirmed trend-following | HA Two Greens, Pullback | On | Off | Off | 2% |
 | **swing_hunter** | 15m | Swing trades + capital protection | HA Two Greens, Pullback | On | On (90%) | Off | 2.5% |
 | **position_flow** | 1h | Set-and-forget position building | HA Two Greens, Pullback | On | On (85%) | On | 5% |
+| **customized** | yours | Full manual control | yours | yours | yours | yours | yours |
+
+> `orderflow_scalp` and `orderflow_institutional` switch the pair to the OrderFlow branch. They are documented in the OrderFlow wiki.
 #### Preset Details
 **default** — The balanced starting point. Works on 5m candles with moderate DCA (4 max trades per price zone, 0.5% drop), standard trailing and no trend filter. Ideal if you are not sure which style fits you.
 **wick_scalp** — Ultra-fast 1m scalping for liquid pairs. Tight trailing (0.05% tight), aggressive and ultra-aggressive entries enabled, minimal freeze. Requires high-volume pairs with tight spreads (BTC, ETH, SOL). Capital set to 2000 by default to support rapid cycling.
 **fast_momentum** — 5m momentum with teeth. Similar to default but with ultra-aggressive entries enabled, slightly tighter volume filters and higher profit targets. The workhorse preset.
 **trend_sniper** — 15m trend-following with strict confirmations. Requires 2 green HA candles, SuperTrend filter active (10/3), breakout entries disabled. Waits for high-probability setups. Higher volume lookback (100 candles) for better filtering.
 **swing_hunter** — 15m swing trades with capital protection. Same entry style as Trend Sniper but with Smart Capital enabled (90% threshold), same-ratio partial sells, wider DCA zones (1% drop, 0.75% threshold, 3 aggressive range) and deeper freeze (1%). SuperTrend uses period 14 for smoother signals.
+**customized** — No profile at all. The configurator only fills settings that are missing and normalizes value types. It never overwrites anything you change. Use it once you have tuned a pair by hand and want to keep it exactly that way.
+
 **position_flow** — 1h position building with limit orders. The most conservative preset. Only 1 DCA trade allowed per price zone, 1% drop trigger, 1.5% freeze, 5% GAIN target. Smart Capital active at 85% threshold. Limit orders enabled (OL Spread 0.5%, TTL 120s) for better fills. SuperTrend 20/4 for long-term trend filtering. Period Long set to 1440m (daily).
 #### Switching Presets
 You can switch between presets at any time. When you change the **Strategy Preset** selector in the GUI:
@@ -213,9 +236,9 @@ If you prefer CoinMarketCap FGI instead of Alternative.me, enable `USE_FGI_CMC` 
 |---------|-------------|--------:|
 | Strategy Preset | Choose a pre-tuned profile for your trading style | default |
 | Total Capital | Total capital used to calculate exposure and DCA scaling (preserved across preset changes) | 1000 |
-| Trade Size Per Entry | Amount used per individual trade (preserved across preset changes) | 20 |
+| Trade Size Per Entry | Amount used per individual trade (preserved across preset changes) | 30 |
 | Min Position Value to Sell | Minimum amount the exchange allows to execute a sell (preserved across preset changes) | 5 |
-| Compound Profits (Classic/TA) | Auto-adjust Trade Size by cumulative realized PnL after each completed cycle. 25% safety floor. Preserved across preset changes. | false |
+| Compound Profits (Classic/TA) | Grows or shrinks the Trade Size in proportion to realized profit vs Total Capital, on entries and DCA. 25% safety floor. Preserved across preset changes. | false |
 ### Essential Parameters — It will only shown if the exchange can't return directly the pairs
 | Setting    | Description                                                      | Default  |
 |-----------|------------------------------------------------------------------|---------:|
@@ -276,22 +299,24 @@ If you prefer CoinMarketCap FGI instead of Alternative.me, enable `USE_FGI_CMC` 
 | Pullback Down Price (%) | Min % drop from recent high for pullback zone | 0.5 |
 | Pullback Up Price (%) | Min % bounce from recent low for pullback reversal | 0.5 |
 | RSI Pullback Exit Level | RSI level to confirm pullback entry | 31 |
+
+> The **Protections** tab (ATR Strength Classifier, ROC Momentum Filter, Chop Guard) only filters **OrderFlow** entries. It has no effect on the Classic TA branch.
 ---
 ### 📉 Bag Management (DCA) Settings
 | Setting | Description | Default |
 |---------|-------------|--------:|
 | Force DCA Mode | Soften DCA rules; DCA on any drop | false |
 | DCA Trigger Drop (%) | Percent drop from last buy to trigger DCA | 1 |
-| DCA Zone Threshold (%) | Percent drop between buys within same zone | 0.5 |
+| DCA Zone Threshold (%) | Percent drop between buys within same zone | 0.1 |
 | Max DCA Trades per Zone | Max buys allowed in a single price zone | 2 |
 | Aggressive DCA Range | Extra drop needed to scale DCA size on steep falls | 3 |
-| DCA Freeze Threshold (%) | Freeze DCA until % down from last partial/DCA | 0.5 |
+| DCA Freeze Threshold (%) | Freeze DCA until % down from last partial/DCA | 0.2 |
 ---
 ### 📈 Profit Taking Settings
 | Setting | Description | Default |
 |---------|-------------|--------:|
 | Minimum Profit (%) | Min gain required to allow any sell | 0.7 |
-| Target ROE (%) | ROE needed before taking profit | 1.5 |
+| Target ROE (%) | ROE needed before taking profit | 1.2 |
 | Require 1 Red HA Candle to Exit | Quick-sell when HA signals and all is aligned | false |
 | Enable Partial Sell | Allow reducing position size before full exit | true |
 | Use Legacy Fast Partial Sell | Use legacy fast partial sell mode | true |
@@ -303,41 +328,44 @@ If you prefer CoinMarketCap FGI instead of Alternative.me, enable `USE_FGI_CMC` 
 | Trailing (%) | Own trailing algo to capture best achievable profit | 0.5 |
 | Min Dynamic Trail (%) | Minimum trailing % | 0.3 |
 | Max Dynamic Trail (%) | Maximum trailing % | 2 |
-| Minimal Trailing Possible (%) | Tighter trailing for high-speed volatility | 0.1 |
+| Minimal Trailing Possible (%) | Tighter trailing for high-speed volatility | 0.2 |
 | Enable Elastic Trailing | Recalculate trailing stop by volatility and volume | true |
 | Detailed Trailing Logs | Print detailed trailing recalculation info for debugging | false |
 ---
-### 🧭 Fear & Greed Index (Alternative.me)
+### 🧭 Fear & Greed
+
+Alternative.me, CoinMarketCap and FGI Mimix are now grouped in one **Fear & Greed** tab. The cache and CMC debug settings are handled automatically and are no longer shown in the editor.
+
+#### Alternative.me
 | Setting | Description | Default |
 |---------|-------------|--------:|
 | Enable Fear & Greed Index | Use FGI as a global shield and enable tight mode on sells | false |
 | FGI Minimum Buy | Block entries when FGI is below this level | 40 |
 | FGI Tight Sell | Use tighter trailing when FGI is at or above this level | 80 |
-| FGI Cache (minutes) | Minutes to cache the last FGI value | 1340 |
 | FGI Strict Mode | Block all buys (including DCA) when FGI < minimum | false |
 ---
-### 🧭 CoinMarketCap Fear & Greed Index
+#### CoinMarketCap
 | Setting | Description | Default |
 |---------|-------------|--------:|
 | Enable CMC Fear & Greed | Activate CMC FGI module (requires API key) | false |
 | Use CoinMarketCap Scale Trading Limit | Scale TRADING\_LIMIT dynamically instead of blocking | false |
 | CoinMarketCap API Key | Your API key from CoinMarketCap Developer Portal | (empty) |
 | CMC Minimum Buy | Block entries when CMC FGI < this value (if Mimix is off) | 40 |
-| CMC Cache (minutes) | Minutes to cache CMC data (auto-refreshes on day change) | 1440 |
 | CMC Strict Mode | Stricter blocking for DCA/Re-entry in fear (if Mimix is off) | false |
-| CMC Debug Logs | Print detailed CMC FGI debug info in console | false |
 ---
-### 🧠 FGI Mimix Scaling Profile
+#### 🧠 FGI Mimix Scaling Profile
 When **Use FGI Mimix Profile** is enabled, Wick Magic adjusts your trade amounts dynamically based on market sentiment:
 | Setting | Description | Default |
 |---------|-------------|--------:|
 | Use FGI Mimix Profile | Scale TRADING\_LIMIT by sentiment instead of blocking buys | false |
-| Multiplier: Extreme Fear (0-24) | Capital multiplier during extreme fear | 1.6 |
-| Multiplier: Fear (25-44) | Capital multiplier during fear | 1.2 |
+| Multiplier: Extreme Fear (0-24) | Capital multiplier during extreme fear | 1.25 |
+| Multiplier: Fear (25-44) | Capital multiplier during fear | 1.1 |
 | Multiplier: Neutral (45-54) | Capital multiplier during neutral sentiment | 1.0 |
 | Multiplier: Greed (55-74) | Capital multiplier during greed | 0.8 |
-| Multiplier: Extreme Greed (75-100) | Capital multiplier during extreme greed | 0.5 |
+| Multiplier: Extreme Greed (75-100) | Capital multiplier during extreme greed | 0.6 |
 This mode **does not block buys**. It only scales how much you invest per entry. Buy bigger when the market is fearful, buy smaller when the market is euphoric.
+
+> The defaults above are the editor values. Every preset applies its own multipliers (see [FGI Mimix Scaling in Presets](#fgi-mimix-scaling-in-presets)).
 ---
 ### 🛡️ Smart Capital Management
 | Setting | Description | Default |
@@ -345,6 +373,20 @@ This mode **does not block buys**. It only scales how much you invest per entry.
 | Enable Hard Stop | Sell portion of position once threshold reached | false |
 | Usage Threshold (%) | Percent of capital used to trigger reduction | 90 |
 | Hard Reduction (%) | Portion of position to sell when triggered | 20 |
+
+> ⚠️ Smart Capital **sells at a loss on purpose**: once the bag uses the threshold of your Total Capital, it sells part of it to free capital. If you prefer to hold the bag and wait for recovery, keep it off.
+---
+### 🔪 Kill Position
+A hard stop loss for the full bag. It works on its own, independent of trailing, partial sells and DCA. Off by default: it is an extra safety net, not a replacement for the normal exit logic.
+
+| Setting | Description | Default |
+|---------|-------------|--------:|
+| Enable Kill Position | Close the full bag when the loss limit below is reached | false |
+| Stop Loss Mode | `USD`: by unrealized loss in dollars. `PERCENT`: by % below your unit cost | USD |
+| Kill Position Loss ($) | Close the bag once the unrealized loss reaches this amount (USD mode) | 50 |
+| Kill Position Loss (%) | Close the bag once price is this % below your unit cost (PERCENT mode) | 5 |
+
+> Kill Position **closes at a loss by design**. Set the limit wide enough that normal volatility and DCA can still do their job.
 ---
 ### 💰 Compound Profits
 | Setting | Description | Default |
@@ -373,11 +415,13 @@ This mode **does not block buys**. It only scales how much you invest per entry.
 ## 🔹 5. Compound Profits
 Compound Profits automatically adjusts your Trade Size based on cumulative realized profit or loss across completed trading cycles. This feature works independently in the classic TA branch — if you also use the OrderFlow branch, each branch has its own compound offset and toggle.
 ### How It Works
-Every time a full sell closes a position, the bot calculates the cycle's PnL (total sell revenue minus total buy cost) and adds it to a running offset. This offset is then applied to your base Trade Size for the next cycle:
+Every time a full sell closes a position, the bot calculates the cycle's PnL (total sell revenue minus total buy cost) and adds it to a running offset. **Since v2.9.v33 the Trade Size grows in proportion to that offset versus your Total Capital**, instead of adding the full offset to every order:
 - **After a winning cycle:** your next entries are slightly larger, because the offset is positive
 - **After a losing cycle:** your next entries are slightly smaller, because the offset is negative
 - **Safety floor:** your Trade Size can never drop below 25% of the base value, no matter how negative the offset becomes
-The offset is saved to your config file and survives restarts. It applies to **all eight classic TA entry types**: Heikin Ashi, Pullback Technical, Pullback No-Trend, Breakout Extended, Aggressive, Ultra Aggressive, Rebuy Pullback and Rebuy Breakout. DCA sizing and partial sell logic are not directly affected — only the entry/rebuy Trade Size is adjusted.
+The offset is saved to your config file and survives restarts. It applies the same way to **all classic TA entry types** (Heikin Ashi, Pullback Technical, Pullback No-Trend, Breakout Extended, Aggressive, Ultra Aggressive, Rebuy Pullback, Rebuy Breakout) **and to DCA buys**. Partial sell logic is not affected.
+
+> **Why proportional?** Before v2.9.v33 the whole offset was added to every buy of the cycle, DCA included. A bag with several DCAs multiplied the compounded profit by the number of buys. Now the growth follows your real return on capital.
 ### Cycle PnL Calculation
 When a full sell fires, the bot reconstructs the cycle's buy cost and sell revenue from `gb.data.orders` as the authoritative source. This means even if the bot was restarted mid-cycle, or if compound was enabled after buys were already placed, the calculation is based on real order data — not stale accumulators.
 Two safety guards protect against edge cases:
@@ -388,18 +432,18 @@ If you enable Compound Profits while a bag is already open (buys already placed)
 ### Orphan Cleanup
 If a bag disappears without a proper full sell (manual sell on exchange, dust cleanup, rounding), the cycle trackers are automatically reset on the next tick. This prevents stale data from contaminating the next cycle.
 ### Practical Example
-> Your Trade Size is 50 USDC. You enable Compound Profits and start trading.
+> Your Total Capital is 1000 USDC and your Trade Size is 50 USDC. You enable Compound Profits and start trading.
 >
-> **Cycle 1:** Bot buys at various prices, total cost 50.00. Full sell at a profit — revenue 51.20. Cycle PnL = +1.20. Offset becomes +1.20. Next entries use **51.20 USDC**.
+> **Cycle 1:** Full sell at a profit, cycle PnL = +20. Offset becomes +20, that is +2% of your Total Capital. Next entries **and DCAs** use **51.00 USDC** (50 × 1.02).
 >
-> **Cycle 2:** Bot buys with 51.20 each entry, total cost 51.20. Full sell at a profit — revenue 52.50. Cycle PnL = +1.30. Offset becomes +2.50. Next entries use **52.50 USDC**.
+> **Cycle 2:** Another winning cycle, PnL = +30. Offset becomes +50, +5% of capital. Next buys use **52.50 USDC**.
 >
-> **Cycle 3:** Market dumps. Bot buys at 52.50, full sell at a loss — revenue 50.90. Cycle PnL = -1.60. Offset drops to +0.90. Next entries use **50.90 USDC**.
+> **Cycle 3:** Market dumps, full sell at a loss, PnL = -40. Offset drops to +10, +1% of capital. Next buys use **50.50 USDC**.
 >
 > Over time, winning pairs compound their gains while losing pairs naturally scale down their exposure.
 The offset rounds to 2 decimals for stablecoin pairs (USDT, USDC, BUSD, DAI, EUR, USD) and 8 decimals for BTC/ETH base pairs.
 ### What You See in the Sidebar
-When Compound Profits is enabled, the `💰 Compound` tile appears in the sidebar showing: `+2.50 → 52.50` (offset → effective Trade Size), colored green when the offset is positive and red when negative. The tooltip shows the full breakdown: base Trade Size, offset, effective size, and 25% safety floor.
+When Compound Profits is enabled, the `💰 Compound` tile appears in the sidebar showing: `+50.00 → 52.50` (offset → effective Trade Size), colored green when the offset is positive and red when negative. The tooltip shows the full breakdown: base Trade Size, offset, effective size, and 25% safety floor.
 ### Interaction with FGI Mimix
 When both Compound Profits and FGI Mimix are enabled, the compound offset is applied **first** to get an adjusted Trade Size, and then FGI Mimix scales that adjusted value by the sentiment multiplier. This means compounding and sentiment scaling work together — your gains compound on top of the sentiment-adjusted size.
 ### Tips
@@ -407,6 +451,7 @@ When both Compound Profits and FGI Mimix are enabled, the compound offset is app
 - **Best on stable pairs.** BTC and ETH with good liquidity produce consistent small wins that compound nicely over weeks and months.
 - **Monitor the sidebar.** If the offset goes deeply negative (red), it means the pair is losing money consistently. Consider reviewing your settings or disabling compound on that pair and resetting the offset to 0.
 - **Resetting the offset.** If you change your Trade Size significantly or want a fresh start, set `WM_COMPOUND_OFFSET` to `0` in your pair overrides. The next cycle will start fresh.
+- **Set Total Capital.** The growth is measured against your Total Capital, so keep it at your real exposure limit for the pair.
 - **Separate from OrderFlow compound.** If you switch between TA and OF mode on the same pair, each branch uses its own offset key (`WM_COMPOUND_OFFSET` vs `OF_COMPOUND_OFFSET`). They don't interfere with each other.
 ---
 ## 🔹 6. Visuals & Chart Annotations
@@ -421,7 +466,7 @@ The Overview panel shows live stats and context so you can quickly evaluate the 
 | Label                         | Description                                                                 |
 |-------------------------------|-----------------------------------------------------------------------------|
 | **Pair**                      | The current trading pair (e.g., USDT - BTC)                                 |
-| **Wick Magic v2.9v**          | Strategy version currently running                                          |
+| **🎯 Wick Magic 2.9.v33**     | Strategy version currently running                                          |
 | **Mode**                      | Strategy state: BUY or SELL                                                 |
 | **Heikin Color**              | Current Heikin Ashi candle color (`green` = bullish)                        |
 | **HA Entry Active**           | Indicates if Heikin Ashi entries are enabled                                |
